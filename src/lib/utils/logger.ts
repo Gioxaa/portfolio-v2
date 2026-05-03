@@ -1,13 +1,11 @@
 /**
  * Development Logger
- * 
+ *
  * Logging utility that only outputs in development mode.
  * Automatically disabled in production builds.
  */
 
 const isDev = process.env.NODE_ENV === "development";
-
-type LogLevel = "debug" | "info" | "warn" | "error";
 
 interface LogOptions {
   /** Optional context/module name */
@@ -92,13 +90,9 @@ export const devLog = {
  */
 export function createLogger(context: string) {
   return {
-    debug: (message: string, data?: unknown) =>
-      devLog.debug(message, { context, data }),
-    info: (message: string, data?: unknown) =>
-      devLog.info(message, { context, data }),
-    warn: (message: string, data?: unknown) =>
-      devLog.warn(message, { context, data }),
-    error: (message: string, data?: unknown) =>
-      devLog.error(message, { context, data }),
+    debug: (message: string, data?: unknown) => devLog.debug(message, { context, data }),
+    info: (message: string, data?: unknown) => devLog.info(message, { context, data }),
+    warn: (message: string, data?: unknown) => devLog.warn(message, { context, data }),
+    error: (message: string, data?: unknown) => devLog.error(message, { context, data }),
   };
 }
