@@ -1,12 +1,12 @@
 /**
  * useMagnetic Hook
- * 
+ *
  * Creates a magnetic effect where an element is attracted to the mouse cursor
  * within a certain radius, using spring physics for smooth movement.
- * 
+ *
  * Usage:
  *   const { ref, x, y } = useMagnetic({ strength: 0.5, radius: 200 });
- *   
+ *
  *   return (
  *     <div ref={ref} style={{ transform: `translate(${x}px, ${y}px)` }}>
  *       Hover me
@@ -44,21 +44,16 @@ interface MagneticResult<T extends HTMLElement> {
 export function useMagnetic<T extends HTMLElement>(
   options: MagneticOptions = {}
 ): MagneticResult<T> {
-  const {
-    strength = 0.5,
-    radius = 100,
-    stiffness = 150,
-    damping = 12
-  } = options;
+  const { strength = 0.5, radius = 100, stiffness = 150, damping = 12 } = options;
 
   const ref = useRef<T>(null);
   const reducedMotion = useReducedMotion();
-  
+
   // Physics state (stored in refs to avoid re-renders during calculation)
   const position = useRef({ x: 0, y: 0 });
   const velocity = useRef({ x: 0, y: 0 });
   const target = useRef({ x: 0, y: 0 });
-  
+
   // React state for the consumer
   const [offset, setOffset] = useState({ x: 0, y: 0 });
 
@@ -74,7 +69,7 @@ export function useMagnetic<T extends HTMLElement>(
       const rect = ref.current.getBoundingClientRect();
       const layoutCenterX = rect.left + rect.width / 2 - position.current.x;
       const layoutCenterY = rect.top + rect.height / 2 - position.current.y;
-      
+
       const mouseState = mouse.get();
       const dx = mouseState.current.x - layoutCenterX;
       const dy = mouseState.current.y - layoutCenterY;
@@ -110,30 +105,32 @@ export function useMagnetic<T extends HTMLElement>(
       // 3. Update State if changed significantly (optimization)
       // Use a small epsilon to stop updates when settled
       const epsilon = 0.05;
-      const hasMoved = 
-        Math.abs(position.current.x - offset.x) > epsilon || 
+      const hasMoved =
+        Math.abs(position.current.x - offset.x) > epsilon ||
         Math.abs(position.current.y - offset.y) > epsilon;
-        
+
       if (hasMoved) {
         setOffset({
           x: position.current.x,
-          y: position.current.y
+          y: position.current.y,
         });
       }
     },
     [strength, radius, stiffness, damping, reducedMotion, offset.x, offset.y]
   );
-  
+
   // Reset when reduced motion changes
   useEffect(() => {
     if (reducedMotion) {
       position.current = { x: 0, y: 0 };
       velocity.current = { x: 0, y: 0 };
-      setOffset({ x: 0, y: 0 });
+      target.current = { x: 0, y: 0 };
     }
   }, [reducedMotion]);
 
   useFrame(updatePhysics, !reducedMotion);
 
-  return { ref, x: offset.x, y: offset.y };
+  const resolvedOffset = reducedMotion ? { x: 0, y: 0 } : offset;
+
+  return { ref, x: resolvedOffset.x, y: resolvedOffset.y };
 }

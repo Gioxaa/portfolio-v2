@@ -15,20 +15,19 @@ export interface MagneticButtonProps extends ButtonProps {
 }
 
 export const MagneticButton = React.forwardRef<HTMLButtonElement, MagneticButtonProps>(
-  ({ 
-    magnetic = true, 
-    strength = 0.5, 
-    radius = 100, 
-    className, 
-    style, 
-    disabled, 
-    ...props 
-  }, ref) => {
+  (
+    { magnetic = true, strength = 0.5, radius = 100, className, style, disabled, ...props },
+    ref
+  ) => {
     // Determine effective strength - disabled buttons shouldn't move
     const effectiveStrength = disabled ? 0 : strength;
     const isMagnetic = magnetic && !disabled;
 
-    const { ref: magneticRef, x, y } = useMagnetic<HTMLButtonElement>({
+    const {
+      ref: magneticElementRef,
+      x,
+      y,
+    } = useMagnetic<HTMLButtonElement>({
       strength: effectiveStrength,
       radius,
     });
@@ -37,10 +36,8 @@ export const MagneticButton = React.forwardRef<HTMLButtonElement, MagneticButton
     const setRefs = React.useCallback(
       (node: HTMLButtonElement | null) => {
         // Update magnetic ref
-        if (magneticRef) {
-          (magneticRef as React.MutableRefObject<HTMLButtonElement | null>).current = node;
-        }
-        
+        magneticElementRef.current = node;
+
         // Update forwarded ref
         if (typeof ref === "function") {
           ref(node);
@@ -48,12 +45,10 @@ export const MagneticButton = React.forwardRef<HTMLButtonElement, MagneticButton
           (ref as React.MutableRefObject<HTMLButtonElement | null>).current = node;
         }
       },
-      [magneticRef, ref]
+      [magneticElementRef, ref]
     );
 
-    const transformStyle = isMagnetic 
-      ? { transform: `translate3d(${x}px, ${y}px, 0)` }
-      : {};
+    const transformStyle = isMagnetic ? { transform: `translate3d(${x}px, ${y}px, 0)` } : {};
 
     return (
       <Button
