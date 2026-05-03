@@ -21,7 +21,7 @@
   /* Text colors */
   --color-text: 0 0% 95%;
   --color-text-secondary: 0 0% 65%;
-  --color-text-muted: 0 0% 45%;
+  --color-text-muted: 0 0% 60%;
   
   /* Border colors */
   --color-border: 0 0% 15%;
@@ -30,6 +30,7 @@
   
   /* Accent - Single accent color (cyan/teal) */
   --color-accent: 186 100% 50%;
+  --color-accent-foreground: 0 0% 0%;
   --color-accent-muted: 186 60% 35%;
   --color-accent-subtle: 186 40% 20%;
   
@@ -144,13 +145,14 @@
   
   --color-text: 0 0% 9%;
   --color-text-secondary: 0 0% 35%;
-  --color-text-muted: 0 0% 40%; /* WCAG AA compliance */
+  --color-text-muted: 0 0% 32%; /* WCAG AA compliance */
   
   --color-border: 0 0% 88%;
   --color-border-subtle: 0 0% 92%;
   --color-border-strong: 0 0% 78%;
   
-  --color-accent: 186 100% 35%;
+  --color-accent: 186 100% 19%;
+  --color-accent-foreground: 0 0% 100%;
   --color-accent-muted: 186 60% 45%;
   --color-accent-subtle: 186 40% 90%;
 }
@@ -177,6 +179,7 @@
   --color-border-strong: hsl(var(--color-border-strong));
   
   --color-accent: hsl(var(--color-accent));
+  --color-accent-foreground: hsl(var(--color-accent-foreground));
   --color-accent-muted: hsl(var(--color-accent-muted));
   --color-accent-subtle: hsl(var(--color-accent-subtle));
   
