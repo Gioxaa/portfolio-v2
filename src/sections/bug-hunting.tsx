@@ -1,6 +1,6 @@
 /**
  * Bug Hunting Section
- * 
+ *
  * Security research journal with severity indicators.
  */
 
@@ -10,13 +10,8 @@ import { Section } from "@/components/ui/section";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { IconShield } from "@/components/ui/icons";
+import { Reveal } from "@/components/reveal";
 import { profile, type BugSeverity } from "@/content/profile";
-import { useScrollReveal } from "@/hooks/use-scroll-reveal";
-
-function Reveal({ children, delay = 0, className }: { children: React.ReactNode; delay?: number; className?: string }) {
-  const { ref } = useScrollReveal<HTMLDivElement>({ delay });
-  return <div ref={ref} className={className}>{children}</div>;
-}
 
 const severityOrder: BugSeverity[] = ["critical", "high", "medium", "low"];
 
@@ -84,10 +79,10 @@ export function BugHuntingSection() {
                           entry.severity === "critical"
                             ? "text-[hsl(var(--color-critical))]"
                             : entry.severity === "high"
-                            ? "text-[hsl(var(--color-high))]"
-                            : entry.severity === "medium"
-                            ? "text-[hsl(var(--color-medium))]"
-                            : "text-[hsl(var(--color-low))]"
+                              ? "text-[hsl(var(--color-high))]"
+                              : entry.severity === "medium"
+                                ? "text-[hsl(var(--color-medium))]"
+                                : "text-[hsl(var(--color-low))]"
                         }
                       />
                     </div>
