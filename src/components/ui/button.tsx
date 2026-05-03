@@ -1,6 +1,6 @@
 /**
  * Button Component
- * 
+ *
  * Primary interactive element with consistent states.
  * Supports `asChild` pattern to render as a different element (e.g., <a>).
  */
@@ -24,10 +24,10 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--color-accent))] focus-visible:ring-offset-2 focus-visible:ring-offset-[hsl(var(--color-bg))]",
       "disabled:pointer-events-none disabled:opacity-50",
       "select-none",
-      
+
       // Variants
       variant === "primary" && [
-        "bg-[hsl(var(--color-accent))] text-[hsl(0_0%_0%)]",
+        "bg-[hsl(var(--color-accent))] text-[hsl(var(--color-accent-foreground))]",
         "hover:bg-[hsl(var(--color-accent)/0.9)]",
         "active:scale-[0.98]",
       ],
@@ -47,12 +47,12 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         "hover:bg-[hsl(var(--color-surface))] hover:border-[hsl(var(--color-accent))]",
         "active:scale-[0.98]",
       ],
-      
+
       // Sizes
       size === "sm" && "h-8 px-3 text-sm rounded-[--radius-md]",
       size === "md" && "h-10 px-4 text-sm rounded-[--radius-md]",
       size === "lg" && "h-12 px-6 text-base rounded-[--radius-lg]",
-      
+
       className
     );
 
@@ -65,12 +65,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     }
 
     return (
-      <button
-        ref={ref}
-        aria-disabled={props.disabled}
-        className={buttonClassName}
-        {...props}
-      >
+      <button ref={ref} aria-disabled={props.disabled} className={buttonClassName} {...props}>
         {children}
       </button>
     );
