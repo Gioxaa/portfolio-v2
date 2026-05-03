@@ -1,6 +1,6 @@
 /**
  * useProximity Hook
- * 
+ *
  * Calculates proximity of an element to the mouse cursor.
  * Writes CSS variables for use in animations.
  */
@@ -23,7 +23,7 @@ interface ProximityOptions {
 /**
  * Track mouse proximity to an element
  * Writes --px, --py, --pd, --pv CSS variables to the element
- * 
+ *
  * @param options - Configuration options
  * @returns Ref to attach to the target element
  */
@@ -38,10 +38,6 @@ export function useProximity<T extends HTMLElement>(
   useEffect(() => {
     const element = ref.current;
     if (!element || !active) return;
-
-    // Detect touch capability for potential optimizations
-    // (hover: none) usually indicates a touch-primary device
-    const isTouchDevice = window.matchMedia("(hover: none)").matches;
 
     const handleTouchStart = () => {
       isTouched.current = true;
@@ -64,48 +60,45 @@ export function useProximity<T extends HTMLElement>(
       element.removeEventListener("touchcancel", handleTouchEnd);
     };
   }, [active]);
-  
-  const updateProximity = useCallback(
-    (_time: number, _delta: number) => {
-      if (!ref.current || reducedMotion) return;
-      
-      const rect = ref.current.getBoundingClientRect();
-      const centerX = rect.left + rect.width / 2;
-      const centerY = rect.top + rect.height / 2;
-      
-      let px, py, prox, pv;
-      
-      if (isTouched.current) {
-        // Simulate "center" hit on touch
-        px = 0;
-        py = 0;
-        prox = 1;
-        pv = 0;
-      } else {
-        const mouseState = mouse.get();
-        const dx = mouseState.current.x - centerX;
-        const dy = mouseState.current.y - centerY;
-        const dist = Math.hypot(dx, dy);
-        
-        // Calculate normalized proximity (0 = far, 1 = at center)
-        prox = proximity(dist, radius);
-        
-        // Calculate relative position within element (-1 to 1)
-        px = clamp(dx / (rect.width / 2), -1, 1);
-        py = clamp(dy / (rect.height / 2), -1, 1);
-        pv = mouseState.normalizedSpeed;
-      }
-      
-      // Write CSS variables
-      ref.current.style.setProperty("--px", px.toFixed(3));
-      ref.current.style.setProperty("--py", py.toFixed(3));
-      ref.current.style.setProperty("--pd", prox.toFixed(3));
-      ref.current.style.setProperty("--pv", pv.toFixed(3));
-    },
-    [radius, reducedMotion]
-  );
-  
+
+  const updateProximity = useCallback(() => {
+    if (!ref.current || reducedMotion) return;
+
+    const rect = ref.current.getBoundingClientRect();
+    const centerX = rect.left + rect.width / 2;
+    const centerY = rect.top + rect.height / 2;
+
+    let px, py, prox, pv;
+
+    if (isTouched.current) {
+      // Simulate "center" hit on touch
+      px = 0;
+      py = 0;
+      prox = 1;
+      pv = 0;
+    } else {
+      const mouseState = mouse.get();
+      const dx = mouseState.current.x - centerX;
+      const dy = mouseState.current.y - centerY;
+      const dist = Math.hypot(dx, dy);
+
+      // Calculate normalized proximity (0 = far, 1 = at center)
+      prox = proximity(dist, radius);
+
+      // Calculate relative position within element (-1 to 1)
+      px = clamp(dx / (rect.width / 2), -1, 1);
+      py = clamp(dy / (rect.height / 2), -1, 1);
+      pv = mouseState.normalizedSpeed;
+    }
+
+    // Write CSS variables
+    ref.current.style.setProperty("--px", px.toFixed(3));
+    ref.current.style.setProperty("--py", py.toFixed(3));
+    ref.current.style.setProperty("--pd", prox.toFixed(3));
+    ref.current.style.setProperty("--pv", pv.toFixed(3));
+  }, [radius, reducedMotion]);
+
   useFrame(updateProximity, active && !reducedMotion);
-  
+
   return ref;
 }

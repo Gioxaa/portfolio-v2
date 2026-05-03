@@ -1,6 +1,6 @@
 /**
  * Hero Section
- * 
+ *
  * Landing section with animated role rotation and stats.
  */
 
@@ -54,7 +54,12 @@ export function HeroSection() {
   };
 
   return (
-    <Section sectionId="home" flush className="min-h-screen flex items-center relative overflow-hidden" aria-label="Introduction">
+    <Section
+      sectionId="home"
+      flush
+      className="min-h-screen flex items-center relative overflow-hidden"
+      aria-label="Introduction"
+    >
       {/* Background accent */}
       <div
         ref={accentRef}
@@ -85,9 +90,9 @@ export function HeroSection() {
               <AnimatePresence mode="wait">
                 <motion.p
                   key={roleIndex}
-                  initial={reducedMotion ? {} : { y: 20, opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  exit={reducedMotion ? {} : { y: -20, opacity: 0 }}
+                  initial={reducedMotion ? {} : { y: 20 }}
+                  animate={{ y: 0 }}
+                  exit={reducedMotion ? {} : { y: -20 }}
                   transition={{ duration: 0.3 }}
                   className="text-lg md:text-xl text-[hsl(var(--color-accent))] font-medium"
                 >
@@ -156,7 +161,7 @@ export function HeroSection() {
                     {stat.value}
                     {stat.suffix}
                   </div>
-                  <div className="mt-2 text-xs md:text-sm text-[hsl(var(--color-text-muted))] whitespace-nowrap">
+                  <div className="mt-2 text-xs md:text-sm text-[hsl(var(--color-text-secondary))] whitespace-nowrap">
                     {stat.label}
                   </div>
                 </div>

@@ -1,6 +1,6 @@
 /**
  * Resume Section
- * 
+ *
  * Work experience timeline with download option.
  */
 
@@ -11,13 +11,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { IconDownload, IconBriefcase } from "@/components/ui/icons";
+import { Reveal } from "@/components/reveal";
 import { profile } from "@/content/profile";
-import { useScrollReveal } from "@/hooks/use-scroll-reveal";
-
-function Reveal({ children, delay = 0, className }: { children: React.ReactNode; delay?: number; className?: string }) {
-  const { ref } = useScrollReveal<HTMLDivElement>({ delay });
-  return <div ref={ref} className={className}>{children}</div>;
-}
 
 export function ResumeSection() {
   return (

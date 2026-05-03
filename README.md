@@ -21,7 +21,7 @@ Personal portfolio website showcasing my projects, skills, and journey as a self
 | Feature | Description |
 |---------|-------------|
 | **7 Content Sections** | Hero, About, Skills, Projects, Certificates, Bug Hunting, Resume |
-| **Dark/Light Theme** | Automatic system detection with smooth toggle transition |
+| **Dark/Light Theme** | Manual theme toggle with localStorage persistence and smooth transitions |
 | **Print-Ready Resume** | Clean `/resume` page optimized for PDF export |
 | **Smooth Animations** | Custom motion engine with proximity-reactive UI elements |
 | **Fully Responsive** | Mobile-first design that looks great on all devices |
@@ -45,17 +45,17 @@ Personal portfolio website showcasing my projects, skills, and journey as a self
 ## Project Structure
 
 ```
-portfolio-v2/
+web-1/
 ├── public/              # Static assets
 ├── src/
-│   ├── app/             # Next.js App Router pages
-│   ├── components/      # Reusable UI components
-│   ├── content/         # Profile data (profile.ts)
-│   ├── hooks/           # Custom React hooks
-│   ├── lib/             # Utilities & helpers
-│   └── sections/        # Page sections
-├── tests/               # E2E tests
-└── README.md
+│   ├── app/             # Next.js App Router routes, layouts, and resume page
+│   ├── components/      # Shared UI, navigation, motion, and Reveal components
+│   ├── content/         # Portfolio profile data
+│   ├── hooks/           # Theme, motion, section, and interaction hooks
+│   ├── lib/             # Motion primitives, utilities, and logger
+│   └── sections/        # Main portfolio sections
+├── tests/               # Playwright E2E and accessibility tests
+└── outputs/schemas/     # API schema output notes
 ```
 
 ---
@@ -76,6 +76,18 @@ pnpm dev
 # Build for production
 pnpm build
 ```
+
+---
+
+## Scripts
+
+| Command | Purpose |
+|---------|---------|
+| `pnpm lint` | Run ESLint across the project |
+| `pnpm type-check` | Run TypeScript without emitting files |
+| `pnpm test:unit` | Run Vitest unit tests |
+| `pnpm test:a11y` | Run Playwright accessibility assertions |
+| `pnpm build` | Create a production Next.js build |
 
 ---
 

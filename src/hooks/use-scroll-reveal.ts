@@ -15,10 +15,10 @@ interface UseScrollRevealOptions {
 
 /**
  * useScrollReveal Hook
- * 
+ *
  * Reveals an element when it scrolls into view with a smooth dampening animation.
  * Respects reduced motion preferences by disabling translation.
- * 
+ *
  * @param options - Configuration options for the reveal effect
  * @returns { ref, isVisible } - Attach ref to the element you want to animate
  */
@@ -38,7 +38,7 @@ export function useScrollReveal<T extends HTMLElement = HTMLElement>({
     opacity: 0,
     y: prefersReducedMotion ? 0 : distance,
   });
-  
+
   const target = useRef({
     opacity: 0,
     y: prefersReducedMotion ? 0 : distance,
@@ -51,14 +51,14 @@ export function useScrollReveal<T extends HTMLElement = HTMLElement>({
     // Initialize state based on current visibility and reduced motion
     // This handles prop updates or motion preference changes gracefully
     const initialY = prefersReducedMotion ? 0 : distance;
-    
+
     // If not yet visible, ensure we are at the starting position
     if (!isVisible) {
       state.current.y = initialY;
       target.current.y = initialY;
       state.current.opacity = 0;
       target.current.opacity = 0;
-      
+
       // Apply initial styles immediately to prevent flash
       element.style.opacity = "0";
       element.style.transform = `translate3d(0, ${initialY}px, 0)`;
@@ -75,7 +75,7 @@ export function useScrollReveal<T extends HTMLElement = HTMLElement>({
         if (entry.isIntersecting) {
           // Calculate delay in ms
           const delayMs = delay * 1000;
-          
+
           timeoutId = setTimeout(() => {
             setIsVisible(true);
             target.current.opacity = 1;
@@ -113,7 +113,7 @@ export function useScrollReveal<T extends HTMLElement = HTMLElement>({
       cleanupTicker();
       clearTimeout(timeoutId);
     };
-  }, [threshold, rootMargin, delay, speed, distance, prefersReducedMotion]); // Dependencies ensuring updates
+  }, [threshold, rootMargin, delay, speed, distance, prefersReducedMotion, isVisible]); // Dependencies ensuring updates
 
   return { ref, isVisible };
 }

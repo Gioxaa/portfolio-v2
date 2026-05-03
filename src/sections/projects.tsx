@@ -1,6 +1,6 @@
 /**
  * Projects Section
- * 
+ *
  * Project cards with proximity effects.
  */
 
@@ -11,14 +11,9 @@ import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ExternalLink } from "@/components/ui/external-link";
 import { IconGitHub, IconExternalLink } from "@/components/ui/icons";
+import { Reveal } from "@/components/reveal";
 import { profile } from "@/content/profile";
-import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 import { cn } from "@/lib/utils";
-
-function Reveal({ children, delay = 0, className }: { children: React.ReactNode; delay?: number; className?: string }) {
-  const { ref } = useScrollReveal<HTMLDivElement>({ delay });
-  return <div ref={ref} className={className}>{children}</div>;
-}
 
 export function ProjectsSection() {
   const projects = profile.projects;
@@ -32,19 +27,16 @@ export function ProjectsSection() {
       <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 auto-rows-fr grid-flow-dense">
         {projects.map((project, index) => {
           const isFeatured = project.featured;
-          
+
           return (
-            <Reveal 
-              key={project.slug} 
+            <Reveal
+              key={project.slug}
               delay={index * 0.1}
-              className={cn(
-                "col-span-1",
-                isFeatured ? "md:col-span-8" : "md:col-span-4"
-              )}
+              className={cn("col-span-1", isFeatured ? "md:col-span-8" : "md:col-span-4")}
             >
-              <Card 
-                interactive={isFeatured} 
-                proximityRadius={350} 
+              <Card
+                interactive={isFeatured}
+                proximityRadius={350}
                 variant={isFeatured ? "glass" : "default"}
                 className="h-full flex flex-col"
               >
@@ -60,16 +52,22 @@ export function ProjectsSection() {
                     )}
                   </div>
 
-                  <p className={cn(
-                    "text-[hsl(var(--color-text-secondary))] mb-4",
-                    isFeatured ? "leading-relaxed" : "text-sm line-clamp-3"
-                  )}>
+                  <p
+                    className={cn(
+                      "text-[hsl(var(--color-text-secondary))] mb-4",
+                      isFeatured ? "leading-relaxed" : "text-sm line-clamp-3"
+                    )}
+                  >
                     {project.description}
                   </p>
 
                   <div className="flex flex-wrap gap-2 mt-auto">
                     {project.tags.slice(0, isFeatured ? undefined : 3).map((tag) => (
-                      <Badge key={tag} variant="outline" className={cn(!isFeatured && "text-xs px-2 py-0.5")}>
+                      <Badge
+                        key={tag}
+                        variant="outline"
+                        className={cn(!isFeatured && "text-xs px-2 py-0.5")}
+                      >
                         {tag}
                       </Badge>
                     ))}
