@@ -58,3 +58,4 @@ scraped_*.html
 /playwright-report
 /.playwright-mcp/
 deliverables/
+superdesign
