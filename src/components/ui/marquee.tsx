@@ -15,17 +15,6 @@ export function Marquee({
   className,
   ariaLabel = "Scrolling keywords",
 }: MarqueeProps) {
-  const renderHalf = (hidden: boolean) => (
-    <div className="marquee-track" aria-hidden={hidden || undefined}>
-      {items.map((item, i) => (
-        <span key={`${hidden ? "b" : "a"}-${i}`} className="flex items-center gap-8 text-xl md:text-2xl">
-          <span className="font-medium tracking-wide">{item}</span>
-          <span className="marquee-sep">{separator}</span>
-        </span>
-      ))}
-    </div>
-  );
-
   return (
     <div
       className={cn("marquee", className)}
@@ -33,8 +22,22 @@ export function Marquee({
       aria-label={ariaLabel}
       style={{ "--marquee-duration": `${duration}s` } as React.CSSProperties}
     >
-      {renderHalf(false)}
-      {renderHalf(true)}
+      <div className="marquee-track">
+        {items.map((item, i) => (
+          <span key={`a-${i}`} className="flex items-center gap-8 text-xl md:text-2xl">
+            <span className="font-medium tracking-wide">{item}</span>
+            <span className="marquee-sep">{separator}</span>
+          </span>
+        ))}
+        <span aria-hidden="true" className="contents">
+          {items.map((item, i) => (
+            <span key={`b-${i}`} className="flex items-center gap-8 text-xl md:text-2xl">
+              <span className="font-medium tracking-wide">{item}</span>
+              <span className="marquee-sep">{separator}</span>
+            </span>
+          ))}
+        </span>
+      </div>
     </div>
   );
 }

@@ -3,13 +3,12 @@ import { describe, expect, it } from "vitest";
 import { Marquee } from "./marquee";
 
 describe("Marquee", () => {
-  it("renders items twice for a seamless loop, second copy aria-hidden", () => {
+  it("renders items twice for a seamless loop, duplicate copy aria-hidden", () => {
     render(<Marquee items={["ALPHA", "BETA"]} ariaLabel="Keywords" />);
     const region = screen.getByRole("region", { name: "Keywords" });
-    expect(region.querySelectorAll(".marquee-track")).toHaveLength(2);
+    expect(region.querySelectorAll(".marquee-track")).toHaveLength(1);
     expect(screen.getAllByText("ALPHA")).toHaveLength(2);
-    const tracks = region.querySelectorAll(".marquee-track");
-    expect(tracks[1]).toHaveAttribute("aria-hidden", "true");
+    expect(region.querySelector('.marquee-track [aria-hidden="true"]')).toBeTruthy();
   });
 
   it("renders the ✦ separator between items", () => {
