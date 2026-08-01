@@ -53,7 +53,7 @@ export const Section = forwardRef<HTMLElement, SectionProps>(
               {title && (
                 <h2
                   id={`${sectionId}-title`}
-                  className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight"
+                  className="font-display text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight"
                 >
                   {title}
                 </h2>
