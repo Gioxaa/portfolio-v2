@@ -28,7 +28,7 @@ export function SkillsSection() {
               className="h-full border-[hsl(var(--color-border))]/50 bg-[hsl(var(--color-card))]/50 backdrop-blur-sm"
             >
               <CardContent className="p-6">
-                <h3 className="text-xl font-semibold tracking-tight mb-3">{category.name}</h3>
+                <h3 className="font-display text-xl font-semibold tracking-tight mb-3">{category.name}</h3>
 
                 <p className="text-sm text-[hsl(var(--color-text-secondary))] mb-5 leading-relaxed">
                   {category.description}

@@ -89,7 +89,7 @@ export function BugHuntingSection() {
 
                     <div className="flex-1 min-w-0">
                       <div className="flex flex-wrap items-center gap-2 mb-2">
-                        <h4 className="font-medium">{entry.title}</h4>
+                        <h4 className="font-display font-medium">{entry.title}</h4>
                         <Badge variant="severity" severity={entry.severity}>
                           {entry.severity.toUpperCase()}
                         </Badge>

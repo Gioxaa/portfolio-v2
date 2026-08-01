@@ -57,7 +57,7 @@ export function ResumeSection() {
                         <IconBriefcase className="text-[hsl(var(--color-accent))]" size={20} />
                       </div>
                       <div>
-                        <h4 className="font-semibold">{work.role}</h4>
+                        <h4 className="font-display font-semibold">{work.role}</h4>
                         <p className="text-[hsl(var(--color-accent))]">{work.company}</p>
                         <p className="text-sm text-[hsl(var(--color-text-muted))]">
                           {work.startDate} - {work.endDate || "Present"}

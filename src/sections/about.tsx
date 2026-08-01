@@ -30,14 +30,14 @@ export function AboutSection() {
             <div className="w-10 h-10 rounded-[--radius-lg] bg-[hsl(var(--color-accent-subtle))] flex items-center justify-center">
               <IconGraduationCap className="text-[hsl(var(--color-accent))]" size={20} />
             </div>
-            <h3 className="text-lg font-semibold">Education</h3>
+            <h3 className="font-display text-lg font-semibold">Education</h3>
           </div>
 
           <div className="space-y-4">
             {profile.education.map((edu, index) => (
               <Card key={index}>
                 <CardContent className="p-4">
-                  <h4 className="font-medium">{edu.degree}</h4>
+                  <h4 className="font-display font-medium">{edu.degree}</h4>
                   <p className="text-sm text-[hsl(var(--color-text-secondary))]">{edu.field}</p>
                   <p className="text-sm text-[hsl(var(--color-accent))] mt-1">{edu.institution}</p>
                   <p className="text-xs text-[hsl(var(--color-text-muted))] mt-2">
@@ -55,14 +55,14 @@ export function AboutSection() {
             <div className="w-10 h-10 rounded-[--radius-lg] bg-[hsl(var(--color-accent-subtle))] flex items-center justify-center">
               <IconBriefcase className="text-[hsl(var(--color-accent))]" size={20} />
             </div>
-            <h3 className="text-lg font-semibold">Organizations</h3>
+            <h3 className="font-display text-lg font-semibold">Organizations</h3>
           </div>
 
           <div className="space-y-4">
             {profile.organizations.map((org, index) => (
               <Card key={index}>
                 <CardContent className="p-4">
-                  <h4 className="font-medium">{org.role}</h4>
+                  <h4 className="font-display font-medium">{org.role}</h4>
                   <p className="text-sm text-[hsl(var(--color-accent))]">{org.name}</p>
                   <p className="text-sm text-[hsl(var(--color-text-secondary))] mt-2">
                     {org.description}
@@ -82,7 +82,7 @@ export function AboutSection() {
             <div className="w-10 h-10 rounded-[--radius-lg] bg-[hsl(var(--color-accent-subtle))] flex items-center justify-center">
               <IconAward className="text-[hsl(var(--color-accent))]" size={20} />
             </div>
-            <h3 className="text-lg font-semibold">Key Achievements</h3>
+            <h3 className="font-display text-lg font-semibold">Key Achievements</h3>
           </div>
 
           <div className="space-y-4">
@@ -91,7 +91,7 @@ export function AboutSection() {
                 <CardContent className="p-4">
                   <div className="flex items-start justify-between gap-4">
                     <div>
-                      <h4 className="font-medium">{achievement.title}</h4>
+                      <h4 className="font-display font-medium">{achievement.title}</h4>
                       <p className="text-sm text-[hsl(var(--color-text-secondary))] mt-1">
                         {achievement.description}
                       </p>
