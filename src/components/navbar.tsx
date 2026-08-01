@@ -11,7 +11,6 @@ import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { useActiveSection } from "@/hooks/use-active-section";
 import { useTheme } from "@/hooks/use-theme";
-import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
 import { IconSun, IconMoon, IconMenu, IconX, IconTerminal } from "@/components/ui/icons";
 import { navItems, sectionIds } from "@/content/profile";
@@ -78,94 +77,105 @@ export function Navbar() {
       <header
         className={cn(
           "fixed top-0 left-0 right-0 z-[var(--z-sticky)]",
-          "transition-all duration-[--duration-normal]",
-          isScrolled
-            ? "bg-[hsl(var(--color-bg)/0.8)] backdrop-blur-md border-b border-[hsl(var(--color-border))]"
-            : "bg-transparent"
+          "transition-all duration-[--duration-normal]"
         )}
       >
-        <Container>
-          <nav
-            className="flex items-center justify-between h-16 md:h-20"
-            aria-label="Main navigation"
+        <div className="px-4 pt-3">
+          <div
+            data-testid="nav-pill"
+            className={cn(
+              "mx-auto max-w-6xl rounded-full border transition-all duration-[--duration-normal]",
+              isScrolled
+                ? "border-[hsl(var(--color-border))] bg-[hsl(var(--color-bg)/0.8)] backdrop-blur-md shadow-[0_8px_30px_hsl(20_10%_0%/0.4)]"
+                : "border-[hsl(var(--color-border-subtle))] bg-[hsl(var(--color-bg)/0.6)] backdrop-blur-sm"
+            )}
           >
-            {/* Logo */}
-            <a
-              href="#home"
-              onClick={(e) => handleNavClick(e, "home")}
-              className="flex items-center gap-2 text-lg font-bold tracking-tight hover:text-[hsl(var(--color-accent))] transition-colors"
+            <nav
+              className="flex items-center justify-between h-14 md:h-16 px-5 md:px-6"
+              aria-label="Main navigation"
             >
-              <IconTerminal size={20} className="text-[hsl(var(--color-accent))]" />
-              <span>root@frey</span>
-            </a>
-
-            {/* Desktop Navigation */}
-            <ul className="hidden md:flex items-center gap-1">
-              {navItems.map((item) => (
-                <li key={item.id}>
-                  <a
-                    href={`#${item.id}`}
-                    onClick={(e) => handleNavClick(e, item.id)}
-                    className={cn(
-                      "relative px-3 py-2 text-sm font-medium",
-                      "transition-colors duration-[--duration-fast]",
-                      activeSection === item.id
-                        ? "text-[hsl(var(--color-text))]"
-                        : "text-[hsl(var(--color-text-muted))] hover:text-[hsl(var(--color-text-secondary))]"
-                    )}
-                  >
-                    {item.label}
-                    {activeSection === item.id && (
-                      <motion.span
-                        layoutId="navbar-indicator"
-                        className="absolute inset-x-1 -bottom-px h-0.5 bg-[hsl(var(--color-accent))]"
-                        transition={{
-                          type: "spring",
-                          stiffness: 380,
-                          damping: 30,
-                        }}
-                      />
-                    )}
-                  </a>
-                </li>
-              ))}
-            </ul>
-
-            {/* Actions */}
-            <div className="flex items-center gap-2">
-              {/* Theme Toggle */}
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={toggleTheme}
-                aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
-                className="w-9 h-9 p-0"
+              {/* Logo */}
+              <a
+                href="#home"
+                onClick={(e) => handleNavClick(e, "home")}
+                className="flex items-center gap-2 text-lg font-bold tracking-tight hover:text-[hsl(var(--color-accent))] transition-colors"
               >
-                {theme === "dark" ? (
-                  <IconSun size={18} />
-                ) : (
-                  <IconMoon size={18} />
-                )}
-              </Button>
+                <IconTerminal size={20} className="text-[hsl(var(--color-accent))]" />
+                <span>root@frey</span>
+                <span
+                  className="h-2 w-2 rounded-full bg-[hsl(var(--color-terracotta))] animate-pulse"
+                  aria-hidden="true"
+                />
+              </a>
 
-              {/* Mobile Menu Toggle */}
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
-                aria-expanded={isMobileMenuOpen}
-                className="md:hidden w-9 h-9 p-0"
-              >
-                {isMobileMenuOpen ? (
-                  <IconX size={20} />
-                ) : (
-                  <IconMenu size={20} />
-                )}
-              </Button>
-            </div>
-          </nav>
-        </Container>
+              {/* Desktop Navigation */}
+              <ul className="hidden md:flex items-center gap-1">
+                {navItems.map((item) => (
+                  <li key={item.id}>
+                    <a
+                      href={`#${item.id}`}
+                      onClick={(e) => handleNavClick(e, item.id)}
+                      className={cn(
+                        "relative px-3 py-2 text-sm font-medium",
+                        "transition-colors duration-[--duration-fast]",
+                        activeSection === item.id
+                          ? "text-[hsl(var(--color-text))]"
+                          : "text-[hsl(var(--color-text-muted))] hover:text-[hsl(var(--color-text-secondary))]"
+                      )}
+                    >
+                      {item.label}
+                      {activeSection === item.id && (
+                        <motion.span
+                          layoutId="navbar-indicator"
+                          className="absolute inset-x-1 -bottom-px h-0.5 bg-[hsl(var(--color-accent))]"
+                          transition={{
+                            type: "spring",
+                            stiffness: 380,
+                            damping: 30,
+                          }}
+                        />
+                      )}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+
+              {/* Actions */}
+              <div className="flex items-center gap-2">
+                {/* Theme Toggle */}
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={toggleTheme}
+                  aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
+                  className="w-9 h-9 p-0"
+                >
+                  {theme === "dark" ? (
+                    <IconSun size={18} />
+                  ) : (
+                    <IconMoon size={18} />
+                  )}
+                </Button>
+
+                {/* Mobile Menu Toggle */}
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                  aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+                  aria-expanded={isMobileMenuOpen}
+                  className="md:hidden w-9 h-9 p-0"
+                >
+                  {isMobileMenuOpen ? (
+                    <IconX size={20} />
+                  ) : (
+                    <IconMenu size={20} />
+                  )}
+                </Button>
+              </div>
+            </nav>
+          </div>
+        </div>
       </header>
 
       {/* Mobile Menu Overlay */}
