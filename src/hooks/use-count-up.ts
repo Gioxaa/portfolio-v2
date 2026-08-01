@@ -6,6 +6,9 @@ import { useReducedMotion } from "./use-reduced-motion";
 const easeOutExpo = (t: number): number =>
   t === 1 ? 1 : 1 - Math.pow(2, -10 * t);
 
+const formatCount = (value: number, prefix: string, suffix: string, decimals: number): string =>
+  `${prefix}${value.toFixed(decimals)}${suffix}`;
+
 export interface UseCountUpOptions {
   end: number;
   duration?: number;
@@ -25,20 +28,18 @@ export function useCountUp({
 }: UseCountUpOptions) {
   const ref = useRef<HTMLSpanElement | null>(null);
   const reducedMotion = useReducedMotion();
-  const [value, setValue] = useState<string>(() => format(0));
+  const [value, setValue] = useState<string>(() => formatCount(0, prefix, suffix, decimals));
   const [isComplete, setIsComplete] = useState(reducedMotion);
   const startedRef = useRef(reducedMotion);
   const endRef = useRef(end);
-  endRef.current = end;
 
-  function format(v: number): string {
-    const fixed = v.toFixed(decimals);
-    return `${prefix}${fixed}${suffix}`;
-  }
+  useEffect(() => {
+    endRef.current = end;
+  }, [end]);
 
   useEffect(() => {
     if (reducedMotion) {
-      setValue(format(endRef.current));
+      setValue(formatCount(endRef.current, prefix, suffix, decimals));
       setIsComplete(true);
       return;
     }
@@ -50,11 +51,11 @@ export function useCountUp({
 
       const tick = (now: number): void => {
         const progress = Math.min((now - startTime) / (duration * 1000), 1);
-        setValue(format(endRef.current * easeOutExpo(progress)));
+        setValue(formatCount(endRef.current * easeOutExpo(progress), prefix, suffix, decimals));
         if (progress < 1) {
           requestAnimationFrame(tick);
         } else {
-          setValue(format(endRef.current));
+          setValue(formatCount(endRef.current, prefix, suffix, decimals));
           setIsComplete(true);
         }
       };
@@ -84,7 +85,7 @@ export function useCountUp({
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, [duration, startOnView, reducedMotion]);
+  }, [duration, startOnView, reducedMotion, prefix, suffix, decimals]);
 
   return { ref, value, isComplete };
 }
