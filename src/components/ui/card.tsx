@@ -54,9 +54,9 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
         ref={interactive ? mergedRef : ref}
         role={role}
         className={cn(
-          "relative overflow-hidden rounded-[--radius-lg] transition-all duration-[--duration-normal]",
+          "relative overflow-hidden rounded-[--radius-xl] transition-all duration-[--duration-normal]",
           variant === "default" &&
-            "bg-[hsl(var(--color-surface))] border border-[hsl(var(--color-border))]",
+            "bg-[hsl(var(--color-surface))] border border-[hsl(var(--color-border))] shadow-[0_8px_30px_hsl(20_10%_0%/0.35)]",
           variant === "glass" && ["glass", "shadow-[inset_0_1px_0_0_hsl(var(--color-text)/0.05)]"],
           interactive &&
             !reducedMotion && [
