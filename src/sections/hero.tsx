@@ -15,6 +15,7 @@ import { Button } from "@/components/ui/button";
 import { ExternalLink } from "@/components/ui/external-link";
 import { Marquee } from "@/components/ui/marquee";
 import { CountUp } from "@/components/ui/count-up";
+import { Sparkline } from "@/components/ui/sparkline";
 import {
   IconArrowRight,
   IconMapPin,
@@ -220,6 +221,14 @@ export function HeroSection() {
                     <div className="mt-2 text-xs md:text-sm text-[hsl(var(--color-text-secondary))] uppercase tracking-wider">
                       {stat.label}
                     </div>
+                    {index === stats.length - 1 && (
+                      <Sparkline
+                        data-testid="stat-sparkline"
+                        data={[2, 5, 8, 12, 15, 17]}
+                        className="mt-3 h-10"
+                        ariaLabel="Security findings growth"
+                      />
+                    )}
                   </div>
                 ))}
               </div>

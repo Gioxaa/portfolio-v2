@@ -10,5 +10,6 @@ describe("HeroSection", () => {
     ).toBeInTheDocument();
     expect(screen.getAllByTestId("stat-cell").length).toBeGreaterThanOrEqual(3);
     expect(screen.getAllByTestId("stat-count").length).toBeGreaterThanOrEqual(3);
+    expect(screen.getByTestId("stat-sparkline")).toBeInTheDocument();
   });
 });

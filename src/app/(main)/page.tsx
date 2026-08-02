@@ -9,6 +9,7 @@ import {
   AboutSection,
   SkillsSection,
   ProjectsSection,
+  OpenSourceSection,
   CertificatesSection,
   BugHuntingSection,
   ResumeSection,
@@ -21,6 +22,7 @@ export default function HomePage() {
       <AboutSection />
       <SkillsSection />
       <ProjectsSection />
+      <OpenSourceSection />
       <CertificatesSection />
       <BugHuntingSection />
       <ResumeSection />

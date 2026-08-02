@@ -105,6 +105,13 @@ export interface WorkExperience {
   technologies: string[];
 }
 
+export interface OpenSourceContribution {
+  repo: string;
+  description: string;
+  status: "merged" | "open";
+  url: string;
+}
+
 export interface ProfileData {
   personal: {
     name: string;
@@ -360,6 +367,33 @@ export const profile: ProfileData = {
       year: 2025,
       githubUrl: "https://github.com/Gioxaa/roblox-hwidkey",
     },
+    {
+      slug: "autorename",
+      title: "AutoRename",
+      description: "Flask web app for splitting PDFs and auto-renaming files based on content keywords. Features drag-drop upload, preview, batch processing, and ZIP download.",
+      tags: ["Python", "Flask", "PDF"],
+      featured: false,
+      year: 2025,
+      githubUrl: "https://github.com/Gioxaa/AutoRename",
+    },
+    {
+      slug: "warranty-stock-bot",
+      title: "Warranty & Stock Bot Discord",
+      description: "Discord bot for customer support tasks including warranty claims, stock management, and information about payment methods and premium app terms.",
+      tags: ["Python", "discord.py", "Bot"],
+      featured: false,
+      year: 2024,
+      githubUrl: "https://github.com/Gioxaa/WarrantyAndStockBot-Discord",
+    },
+    {
+      slug: "socksv5-proxy",
+      title: "SOCKS5 Proxy Server",
+      description: "Simple SOCKS5 proxy server with username/password authentication. Node.js implementation using the socksv5 library.",
+      tags: ["JavaScript", "Node.js", "Networking"],
+      featured: false,
+      year: 2025,
+      githubUrl: "https://github.com/Gioxaa/socksv5-proxy",
+    },
   ],
 
   certificates: [
@@ -432,6 +466,63 @@ export const profile: ProfileData = {
   workExperience: [],
 };
 
+export const openSourceContributions: OpenSourceContribution[] = [
+  {
+    repo: "diegosouzapw/OmniRoute",
+    description: "fix(translator): translate Codex agent messages for Chat",
+    status: "open",
+    url: "https://github.com/diegosouzapw/OmniRoute",
+  },
+  {
+    repo: "diegosouzapw/OmniRoute",
+    description: "fix(mcp): prevent Node 24 MCP startup crash from auth cycle",
+    status: "open",
+    url: "https://github.com/diegosouzapw/OmniRoute",
+  },
+  {
+    repo: "diegosouzapw/OmniRoute",
+    description: "fix(openai-responses): emit reasoning summary as delta.reasoning",
+    status: "merged",
+    url: "https://github.com/diegosouzapw/OmniRoute",
+  },
+  {
+    repo: "diegosouzapw/OmniRoute",
+    description: "fix(openai-responses): propagate include so chat clients stream",
+    status: "merged",
+    url: "https://github.com/diegosouzapw/OmniRoute",
+  },
+  {
+    repo: "diegosouzapw/OmniRoute",
+    description: "fix(kiro): avoid treating high-traffic 429s as quota exhaustion",
+    status: "merged",
+    url: "https://github.com/diegosouzapw/OmniRoute",
+  },
+  {
+    repo: "stablyai/orca",
+    description: "fix(mobile): recover relay during pending direct dial",
+    status: "open",
+    url: "https://github.com/stablyai/orca",
+  },
+  {
+    repo: "FyyWannaFly/FyyUI",
+    description: "fix(ui): stabilize scaled window layout v0.13.1",
+    status: "open",
+    url: "https://github.com/FyyWannaFly/FyyUI",
+  },
+  {
+    repo: "FyyWannaFly/FyyUI",
+    description: "fix(ui): repair built-in theme switching",
+    status: "merged",
+    url: "https://github.com/FyyWannaFly/FyyUI",
+  },
+  {
+    repo: "FyyWannaFly/FyyUI",
+    description: "feat: harden FyyUI through v0.13.0",
+    status: "merged",
+    url: "https://github.com/FyyWannaFly/FyyUI",
+  },
+];
+
 // =============================================================================
 // COMPUTED VALUES
 // =============================================================================
@@ -458,6 +549,7 @@ export const sectionIds = [
   "about",
   "skills",
   "projects",
+  "open-source",
   "certificates",
   "security",
   "resume",
@@ -473,6 +565,7 @@ export const navItems: { id: SectionId; label: string }[] = [
   { id: "about", label: "About Me" },
   { id: "skills", label: "Skills" },
   { id: "projects", label: "Works & Projects" },
+  { id: "open-source", label: "Open Source" },
   { id: "certificates", label: "Certificates" },
   { id: "security", label: "Bug Hunting" },
   { id: "resume", label: "Resume" },
