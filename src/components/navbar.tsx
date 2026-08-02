@@ -18,7 +18,7 @@ import { navItems, sectionIds } from "@/content/profile";
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const activeSection = useActiveSection([...sectionIds]);
+  const activeSection = useActiveSection(sectionIds);
   const { theme, toggleTheme } = useTheme();
 
   // Track scroll position for background opacity

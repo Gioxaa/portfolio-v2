@@ -32,16 +32,25 @@ export function useCountUp({
   const [isComplete, setIsComplete] = useState(reducedMotion);
   const startedRef = useRef(reducedMotion);
   const endRef = useRef(end);
+  const frameRef = useRef<number | null>(null);
 
   useEffect(() => {
     endRef.current = end;
   }, [end]);
 
   useEffect(() => {
+    const cancelFrame = (): void => {
+      if (frameRef.current !== null) {
+        cancelAnimationFrame(frameRef.current);
+        frameRef.current = null;
+      }
+    };
+
     if (reducedMotion) {
+      cancelFrame();
       setValue(formatCount(endRef.current, prefix, suffix, decimals));
       setIsComplete(true);
-      return;
+      return cancelFrame;
     }
 
     const start = (): void => {
@@ -53,14 +62,15 @@ export function useCountUp({
         const progress = Math.min((now - startTime) / (duration * 1000), 1);
         setValue(formatCount(endRef.current * easeOutExpo(progress), prefix, suffix, decimals));
         if (progress < 1) {
-          requestAnimationFrame(tick);
+          frameRef.current = requestAnimationFrame(tick);
         } else {
           setValue(formatCount(endRef.current, prefix, suffix, decimals));
           setIsComplete(true);
+          frameRef.current = null;
         }
       };
 
-      requestAnimationFrame(tick);
+      frameRef.current = requestAnimationFrame(tick);
     };
 
     if (!startOnView) {
@@ -84,7 +94,10 @@ export function useCountUp({
       { threshold: 0.4 }
     );
     observer.observe(el);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      cancelFrame();
+    };
   }, [duration, startOnView, reducedMotion, prefix, suffix, decimals]);
 
   return { ref, value, isComplete };
