@@ -154,12 +154,12 @@ export const profile: ProfileData = {
     name: "Muhammad Reyhan",
     title: "Cybersecurity Enthusiast",
     roles: [
-      "Self-taught Developer",
+      "Independent Developer",
       "Security Researcher",
       "AI Tooling Builder",
     ],
     location: "Pekanbaru, Riau",
-    bio: "I learned to code the way I learn everything else: in public, by building. From high school projects to Informatics at Universitas Riau, I've shipped web applications, disclosed 17 security findings (including a CVSS 10.0 vulnerability) through responsible disclosure, and contributed to open-source AI tooling. I break things on purpose, fix them for real, and ship what I learn.",
+    bio: "Security-focused developer with 4+ years of hands-on building: 17 vulnerabilities disclosed through responsible disclosure (including a CVSS 10.0 finding), 14+ pull requests merged into third-party open-source projects, and 37 public repositories shipped. Currently studying Informatics at Universitas Riau. I combine software engineering with a security-first mindset — building production web apps, hardening systems, and documenting my work in public. What I bring to a team: proven independent learning, a track record of shipping real code others trust, and an eye for the vulnerabilities most developers miss.",
     shortBio: "I learn in public and ship what I build — across AI tooling, security research, and open source. I find real bugs and build real products.",
     resumeUrl: "/resume",
     startYear: 2022,
@@ -196,7 +196,7 @@ export const profile: ProfileData = {
       field: "Science",
       startYear: 2022,
       endYear: 2025,
-      description: "Self-taught programming and cybersecurity alongside formal education.",
+      description: "Foundation in science; taught myself programming and cybersecurity alongside formal studies — building projects and finding real vulnerabilities before university.",
     },
     {
       institution: "Universitas Riau",
@@ -204,7 +204,7 @@ export const profile: ProfileData = {
       field: "Informatics",
       startYear: 2025,
       endYear: null,
-      description: "Currently pursuing a degree in Informatics, focusing on software engineering and artificial intelligence.",
+      description: "Pursuing Informatics with a focus on software engineering, artificial intelligence, and application security.",
     }
   ],
 
@@ -214,21 +214,21 @@ export const profile: ProfileData = {
       role: "Secretary",
       startDate: "2023-10",
       endDate: "2024-11",
-      description: "Managing organizational documentation and coordinating student activities.",
+      description: "Managed organizational documentation and coordinated student activities across multiple committees.",
     },
     {
       name: "Computer Journalism Club",
       role: "Head of Computer Journalism",
       startDate: "2022-10",
       endDate: "2024-11",
-      description: "Leading the club in creating digital content and covering school events.",
+      description: "Led a team producing digital content and covering school events — scheduling, editing, and publishing.",
     },
     {
       name: "SMANung Intelligence Team",
       role: "Member",
       startDate: "2022-10",
       endDate: "2023-11",
-      description: "Participating in academic competitions and knowledge-sharing activities.",
+      description: "Competed in academic olympiads and facilitated knowledge-sharing sessions with peers.",
     },
   ],
 
@@ -264,7 +264,7 @@ export const profile: ProfileData = {
   skillCategories: [
     {
       name: "Programming",
-      description: "Web development technologies and tools for building modern applications",
+      description: "Web development technologies for building modern, accessible applications",
       relatedProjects: [
         { label: "raso-minang-website", url: "https://github.com/Gioxaa/raso-minang-website" },
         { label: "portfolio-v2", url: "https://github.com/Gioxaa/portfolio-v2" },
@@ -282,7 +282,7 @@ export const profile: ProfileData = {
     },
     {
       name: "Cybersecurity",
-      description: "Web application security testing and vulnerability research",
+      description: "Offensive & defensive security testing with responsible disclosure experience",
       relatedProjects: [
         { label: "Bug Hunting Journal", url: "#security" },
       ],
@@ -322,7 +322,7 @@ export const profile: ProfileData = {
     },
     {
       name: "Microsoft Office & Editing",
-      description: "Document creation, data analysis, and creative editing",
+      description: "Documentation, data analysis, and creative editing for clear communication",
       skills: [
         { name: "Microsoft Word", level: "Expert", yearsUsed: 4, description: "Document formatting, templates, mail merge" },
         { name: "Microsoft Excel", level: "Proficient", yearsUsed: 3, description: "Formulas, pivot tables, data analysis" },
@@ -335,7 +335,7 @@ export const profile: ProfileData = {
     },
     {
       name: "Cloud & Infrastructure",
-      description: "Cloud computing platforms and infrastructure management",
+      description: "Cloud platforms and infrastructure management for production deployments",
       relatedProjects: [
         { label: "keygen-roblox", url: "https://github.com/Gioxaa/keygen-roblox" },
         { label: "mobilesocks-changeip-scheduled", url: "https://github.com/Gioxaa/mobilesocks-changeip-scheduled" },
@@ -363,7 +363,7 @@ export const profile: ProfileData = {
     {
       slug: "raso-minang-website",
       title: "Raso Minang Website",
-      description: "Full-stack restaurant web application for Padang cuisine. Built with Next.js App Router, Radix UI, and Framer Motion. Features menu system, gallery, reservations, and WCAG 2.1 accessibility compliance.",
+      description: "Production-grade full-stack web app for Padang cuisine: menu system, gallery, reservations, and WCAG 2.1 accessibility. Built with Next.js App Router, TypeScript, Radix UI, and Framer Motion.",
       tags: ["Next.js", "TypeScript", "Radix UI", "Framer Motion"],
       featured: true,
       year: 2026,
@@ -372,7 +372,7 @@ export const profile: ProfileData = {
     {
       slug: "keygen-roblox",
       title: "Roblox Keygen",
-      description: "Self-hosted license server: HWID verification, RS256 JWT tokens, Redis revocation store, SQLite audit logs, admin dashboard, and optional Discord slash commands. Docker-deployable monorepo.",
+      description: "Self-hosted license server proving security-engineering skills: HWID verification, RS256 JWT, Redis revocation, SQLite audit logs, admin dashboard, Discord integration — Docker-deployable monorepo.",
       tags: ["TypeScript", "JWT", "Redis", "Docker"],
       featured: false,
       year: 2025,
@@ -381,7 +381,7 @@ export const profile: ProfileData = {
     {
       slug: "portfolio-v2",
       title: "Portfolio Website",
-      description: "This portfolio — built with Next.js 16, TypeScript, and Tailwind CSS 4. Features a custom RAF motion engine, dark/light theme, print-friendly resume, and accessibility compliance.",
+      description: "This portfolio — Next.js 16, TypeScript, Tailwind 4, custom RAF motion engine, dark/light theme, print-ready resume, and WCAG-accessible — engineered for performance.",
       tags: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
       featured: false,
       year: 2026,
@@ -390,7 +390,7 @@ export const profile: ProfileData = {
     {
       slug: "roblox-hwidkey",
       title: "Roblox HWID Key",
-      description: "Self-hosted license server: HWID verification, JWT tokens, audit logs, admin dashboard, and optional Discord slash commands.",
+      description: "Self-hosted license infrastructure: HWID verification, JWT tokens, audit logs, admin dashboard, and optional Discord slash commands.",
       tags: ["JavaScript", "JWT", "License"],
       featured: false,
       year: 2025,
@@ -399,7 +399,7 @@ export const profile: ProfileData = {
     {
       slug: "autorename",
       title: "AutoRename",
-      description: "Flask web app for splitting PDFs and auto-renaming files based on content keywords. Features drag-drop upload, preview, batch processing, and ZIP download.",
+      description: "Flask web app that splits PDFs and auto-renames files by content keywords — drag-drop upload, preview, batch processing, and ZIP download.",
       tags: ["Python", "Flask", "PDF"],
       featured: false,
       year: 2025,
@@ -408,7 +408,7 @@ export const profile: ProfileData = {
     {
       slug: "warranty-stock-bot",
       title: "Warranty & Stock Bot Discord",
-      description: "Discord bot for customer support tasks including warranty claims, stock management, and information about payment methods and premium app terms.",
+      description: "Discord support bot handling warranty claims, stock management, and payment information — built to reduce manual support workload.",
       tags: ["Python", "discord.py", "Bot"],
       featured: false,
       year: 2024,
@@ -417,7 +417,7 @@ export const profile: ProfileData = {
     {
       slug: "socksv5-proxy",
       title: "SOCKS5 Proxy Server",
-      description: "Simple SOCKS5 proxy server with username/password authentication. Node.js implementation using the socksv5 library.",
+      description: "SOCKS5 proxy server with username/password authentication — Node.js implementation with practical networking fundamentals.",
       tags: ["JavaScript", "Node.js", "Networking"],
       featured: false,
       year: 2025,
