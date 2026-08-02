@@ -29,7 +29,11 @@ export function SkillsSection() {
   const open = selected !== null;
 
   useEffect(() => {
-    document.body.dataset.modalOpen = open ? "true" : "";
+    if (open) {
+      document.body.dataset.modalOpen = "true";
+    } else {
+      delete document.body.dataset.modalOpen;
+    }
     return () => {
       delete document.body.dataset.modalOpen;
     };
