@@ -31,8 +31,8 @@ import { ambientDrift } from "@/lib/motion/noise";
 import { cn } from "@/lib/utils";
 
 const MARQUEE_KEYWORDS = [
+  "LEARN IN PUBLIC",
   "SECURITY RESEARCHER",
-  "SELF-TAUGHT DEVELOPER",
   "BUG BOUNTY",
   "CYBERSECURITY",
   "INFRASTRUCTURE AUTOMATION",

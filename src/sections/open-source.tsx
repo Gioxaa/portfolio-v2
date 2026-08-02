@@ -49,8 +49,8 @@ export function OpenSourceSection() {
               >
                 {c.status.toUpperCase()}
               </span>
-              <ExternalLink href={c.url} className="text-xs">
-                link
+              <ExternalLink href={c.url} className="text-xs font-mono">
+                #{c.url.split("/pull/")[1]}
               </ExternalLink>
             </div>
           ))}
