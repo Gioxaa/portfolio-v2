@@ -138,14 +138,13 @@ export const profile: ProfileData = {
     name: "Muhammad Reyhan",
     title: "Cybersecurity Enthusiast",
     roles: [
-      "Backend Developer",
-      "Cloud & Infrastructure Management",
-      "Bug Bounty Hunter",
-      "Cybersecurity Enthusiast",
+      "Self-taught Developer",
+      "Security Researcher",
+      "AI Tooling Builder",
     ],
     location: "Pekanbaru, Riau",
-    bio: "Self-taught high school graduate building a career in technology. I develop skills in programming, cloud computing, and cybersecurity bug bounty. Ready to contribute to dynamic teams and real projects. My journey combines hands-on learning with practical application, focusing on web development, security research, and AI integration.",
-    shortBio: "Self-taught developer building a career in tech. Bug bounty hunter by passion.",
+    bio: "Self-taught developer pursuing a degree in Informatics at Universitas Riau. I build web applications, research security vulnerabilities, and integrate AI tooling into real workflows. My security work spans responsible disclosure — including a 17-finding vulnerability assessment with critical CVSS 10.0 issues — and I actively contribute to open-source projects. I learn in public and ship what I learn.",
+    shortBio: "Self-taught developer building at the intersection of AI, security, and open source. I find real bugs and ship real products.",
     resumeUrl: "/resume",
     startYear: 2022,
     socialLinks: [
@@ -168,9 +167,10 @@ export const profile: ProfileData = {
   },
 
   stats: [
-    { value: 10, label: "Projects Shipped", suffix: "+" },
-    { value: 3, label: "Years Experience", suffix: "+" },
-    { value: 5, label: "Certifications", suffix: "+" },
+    { value: 37, label: "Public Repos" },
+    { value: 4, label: "Years Experience", suffix: "+" },
+    { value: 6, label: "Certifications", suffix: "+" },
+    { value: 17, label: "Security Findings" },
   ],
 
   education: [
@@ -218,6 +218,12 @@ export const profile: ProfileData = {
 
   achievements: [
     {
+      title: "Critical Vulnerability Research",
+      description:
+        "17 findings disclosed in a bug bounty program — including SSRF with arbitrary file read (CVSS 10.0), full server credential leak, and an RCE path — via responsible disclosure.",
+      year: 2026,
+    },
+    {
       title: "3rd Place in Journalism Competition",
       description: "Rokan Hulu Regency Level",
       year: 2023,
@@ -258,14 +264,29 @@ export const profile: ProfileData = {
       name: "Cybersecurity",
       description: "Web application security testing and vulnerability research",
       skills: [
+        { name: "SSRF", level: "Proficient", yearsUsed: 1 },
+        { name: "Command Injection", level: "Proficient", yearsUsed: 1 },
+        { name: "Remote Code Execution", level: "Familiar", yearsUsed: 1 },
         { name: "SQL Injection", level: "Proficient", yearsUsed: 2 },
         { name: "XSS Attacks", level: "Proficient", yearsUsed: 2 },
         { name: "IDOR", level: "Proficient", yearsUsed: 2 },
-        { name: "SSRF", level: "Familiar", yearsUsed: 1 },
         { name: "CSRF Token Reuse", level: "Familiar", yearsUsed: 1 },
         { name: "File Upload Bypass", level: "Familiar", yearsUsed: 1 },
+        { name: "API Security Testing", level: "Proficient", yearsUsed: 1 },
         { name: "Vulnerability Assessment", level: "Proficient", yearsUsed: 2 },
         { name: "Security Headers", level: "Familiar", yearsUsed: 1 },
+      ],
+    },
+    {
+      name: "AI & Tooling",
+      description: "Building with and around AI models, gateways, and agent tooling",
+      skills: [
+        { name: "AI Agents & Workflows", level: "Proficient", yearsUsed: 1 },
+        { name: "LLM APIs (OpenAI/Claude/Gemini)", level: "Proficient", yearsUsed: 1 },
+        { name: "Prompt Engineering", level: "Proficient", yearsUsed: 1 },
+        { name: "AI Gateway Architecture", level: "Proficient", yearsUsed: 1 },
+        { name: "MCP (Model Context Protocol)", level: "Familiar", yearsUsed: 1 },
+        { name: "Token Optimization", level: "Proficient", yearsUsed: 1 },
       ],
     },
     {
@@ -313,60 +334,32 @@ export const profile: ProfileData = {
       githubUrl: "https://github.com/Gioxaa/raso-minang-website",
     },
     {
-      slug: "discord-selfbot-scheduler",
-      title: "Discord SelfBot MessageScheduler",
-      description: "A self-bot for Discord that automatically sends scheduled messages to specified channels with random delays. Supports multi-account management and webhook logging.",
-      tags: ["TypeScript", "discord.js-selfbot-v13", "Automation"],
-      featured: true,
-      year: 2026,
-      githubUrl: "https://github.com/Gioxaa/Discord-SelfBot-MessageScheduler",
-    },
-    {
-      slug: "warranty-stock-bot",
-      title: "Warranty & Stock Bot Discord",
-      description: "Discord bot for customer support tasks including warranty claims, stock management, and providing information about payment methods and premium app terms.",
-      tags: ["Python", "discord.py", "Bot"],
-      featured: true,
-      year: 2024,
-      githubUrl: "https://github.com/Gioxaa/WarrantyAndStockBot-Discord",
+      slug: "keygen-roblox",
+      title: "Roblox Keygen",
+      description: "Self-hosted license server: HWID verification, RS256 JWT tokens, Redis revocation store, SQLite audit logs, admin dashboard, and optional Discord slash commands. Docker-deployable monorepo.",
+      tags: ["TypeScript", "JWT", "Redis", "Docker"],
+      featured: false,
+      year: 2025,
+      githubUrl: "https://github.com/Gioxaa/keygen-roblox",
     },
     {
       slug: "portfolio-v2",
       title: "Portfolio Website",
-      description: "Portfolio v2 built with Next.js App Router, Radix UI, and Framer Motion. Features dark/light theme, accessibility compliance, and WCAG 2.1 accessibility compliance.",
-      tags: ["Next.js", "TypeScript", "Radix UI", "Framer Motion", "Tailwind CSS"],
-      featured: true,
+      description: "This portfolio — built with Next.js 16, TypeScript, and Tailwind CSS 4. Features a custom RAF motion engine, dark/light theme, print-friendly resume, and accessibility compliance.",
+      tags: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
+      featured: false,
       year: 2026,
       githubUrl: "https://github.com/Gioxaa/portfolio-v2.git",
     },
     {
-      slug: "growtopia-checker",
-      title: "Growtopia Online Checker",
-      description: "Python script to monitor online players in Growtopia and send notifications to Discord via webhook. Useful for server uptime monitoring.",
-      tags: ["Python", "Webhooks", "Automation"],
+      slug: "roblox-hwidkey",
+      title: "Roblox HWID Key",
+      description: "Self-hosted license server: HWID verification, JWT tokens, audit logs, admin dashboard, and optional Discord slash commands.",
+      tags: ["JavaScript", "JWT", "License"],
       featured: false,
       year: 2025,
-      githubUrl: "https://github.com/Gioxaa/growtopia-online-checker-webhook",
+      githubUrl: "https://github.com/Gioxaa/roblox-hwidkey",
     },
-    {
-      slug: "discordbot-community-v2",
-      title: "Discord Community Bot v2",
-      description: "A modular Discord bot for community servers, featuring command handling, event management, and utility functions. Built for easy customization.",
-      tags: ["JavaScript", "discord.js", "Bot"],
-      featured: false,
-      year: 2025,
-      githubUrl: "https://github.com/Gioxaa/discordbot-community-v2",
-    },
-    {
-      slug: "keygen-roblox",
-      title: "Roblox Keygen",
-      description: "Key generation system for Roblox applications with TypeScript backend.",
-      tags: ["TypeScript", "Roblox", "API"],
-      featured: false,
-      year: 2025,
-      githubUrl: "https://github.com/Gioxaa/keygen_roblox",
-    },
-
   ],
 
   certificates: [
@@ -415,6 +408,16 @@ export const profile: ProfileData = {
   ],
 
   bugHunting: [
+    {
+      id: "cebanmatters-2026",
+      title: "cebanmatters.com — Vulnerability Disclosure",
+      platform: "cebanmatters.com (bug bounty)",
+      severity: "critical",
+      date: "2026-02",
+      description:
+        "17 vulnerabilities disclosed (6 critical, 9 high, 2 medium), including SSRF arbitrary file read (CVSS 10.0) leading to full .env credential leak, payment callback forgery with zero signature verification, production payment gateway key exposure, mass user data leak (1,114 accounts), and admin file upload leading to a Remote Code Execution path (CVSS 9.1). Responsible disclosure.",
+      tags: ["SSRF", "CVSS 10.0", "RCE", "responsible disclosure", "Laravel"],
+    },
     {
       id: "bug-bounty-2025",
       title: "DPRD Prov Riau",

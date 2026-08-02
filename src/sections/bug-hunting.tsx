@@ -58,7 +58,7 @@ export function BugHuntingSection() {
         </div>
         <div className="p-4 rounded-[--radius-lg] bg-[hsl(var(--color-surface))] border border-[hsl(var(--color-border))] text-center">
           <div className="text-2xl font-bold text-[hsl(var(--color-accent))]">
-            ${(totalBounty / 1000).toFixed(0)}k+
+            {totalBounty > 0 ? `$${(totalBounty / 1000).toFixed(0)}k+` : "—"}
           </div>
           <div className="text-xs text-[hsl(var(--color-text-muted))]">Total Bounties</div>
         </div>
