@@ -249,12 +249,6 @@ body {
   outline-offset: 2px;
 }
 
-/* White-document pages (e.g. /resume): the dark-theme accent cyan fails
-   contrast on white, so use a dark focus outline there instead. */
-.resume-document :focus-visible {
-  outline-color: hsl(30 20% 12%);
-}
-
 /* Skip link for keyboard navigation */
 .skip-link {
   position: absolute;
