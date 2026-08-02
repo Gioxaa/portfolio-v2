@@ -47,7 +47,7 @@ export function SkillsSection() {
           {profile.skillCategories.map((category, index) => (
             <Reveal key={category.name} delay={index * 0.1}>
               <Card
-                interactive
+                interactive={!open}
                 proximityRadius={400}
                 className="group h-full border-[hsl(var(--color-border))]/50 bg-[hsl(var(--color-card))]/50 backdrop-blur-sm hover:border-[hsl(var(--color-accent)/0.3)]"
               >
@@ -109,7 +109,7 @@ export function SkillsSection() {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  className="fixed inset-0 z-[var(--z-overlay)] bg-[hsl(0_0%_0%/0.8)] backdrop-blur-sm"
+                  className="fixed inset-0 z-[var(--z-overlay)] bg-[hsl(0_0%_0%/0.8)]"
                 />
               </Dialog.Overlay>
 
@@ -134,7 +134,7 @@ export function SkillsSection() {
                       aria-hidden="true"
                       className="absolute inset-0 rounded-[20px] pointer-events-none p-[1px] bg-gradient-to-b from-white/25 via-white/5 to-white/0"
                     />
-                    <div className="relative rounded-[19px] bg-[hsl(var(--color-bg-elevated)/0.85)] backdrop-blur-[35px] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.7)] flex flex-col max-h-[85vh]">
+                    <div className="relative rounded-[19px] bg-[hsl(var(--color-bg-elevated)/0.92)] backdrop-blur-xl shadow-[0_24px_60px_-24px_rgba(0,0,0,0.7)] flex flex-col max-h-[85vh]">
                       <div className="flex items-start justify-between gap-4 p-6 border-b border-[hsl(var(--color-border))]">
                         <div className="min-w-0">
                           <Dialog.Title className="font-display text-2xl md:text-3xl font-medium text-[hsl(var(--color-text))]">
