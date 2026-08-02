@@ -172,7 +172,7 @@ export default function ResumePage() {
 
         <section className="mb-6">
           <SectionHeading>Certifications</SectionHeading>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
+          <div className="space-y-2 text-sm">
             {profile.certificates.map((cert) => (
               <div key={cert.id} className="flex justify-between print:break-inside-avoid">
                 <span className="text-gray-700 print:text-gray-800">{cert.title}</span>
