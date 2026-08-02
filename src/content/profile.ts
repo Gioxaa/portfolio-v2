@@ -152,7 +152,7 @@ export interface ProfileData {
 export const profile: ProfileData = {
   personal: {
     name: "Muhammad Reyhan",
-    title: "Cybersecurity Enthusiast",
+    title: "Security-Focused Full-Stack Developer",
     roles: [
       "Self-taught Developer",
       "Security Researcher",
