@@ -59,7 +59,14 @@ export default function ResumePage() {
           <div className="flex flex-wrap gap-4 mt-3 text-sm text-gray-600 print:text-gray-700">
             <span>{profile.personal.location}</span>
             {profile.personal.socialLinks.map((link) => (
-              <span key={link.platform}>{link.label}</span>
+              <a
+                key={link.platform}
+                href={link.platform === "email" ? `mailto:${link.url}` : link.url}
+                className="text-gray-700 hover:text-gray-900 hover:underline print:text-gray-700 print:no-underline"
+                rel="noopener noreferrer"
+              >
+                {link.label}
+              </a>
             ))}
           </div>
         </header>
