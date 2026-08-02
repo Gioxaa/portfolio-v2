@@ -21,4 +21,12 @@ describe("OpenSourceSection", () => {
     render(<OpenSourceSection />);
     expect(screen.getAllByText(/diegosouzapw\/OmniRoute/).length).toBeGreaterThanOrEqual(5);
   });
+
+  it("renders the bug report issue with a CLOSED label", () => {
+    render(<OpenSourceSection />);
+    expect(
+      screen.getByText(/\[BUG\] Build fails on release\/v3\.8\.0/)
+    ).toBeInTheDocument();
+    expect(screen.getByText("CLOSED")).toBeInTheDocument();
+  });
 });

@@ -108,8 +108,9 @@ export interface WorkExperience {
 export interface OpenSourceContribution {
   repo: string;
   description: string;
-  status: "merged" | "open";
+  status: "merged" | "open" | "closed";
   url: string;
+  kind?: "pr" | "issue";
 }
 
 export interface ProfileData {
@@ -544,6 +545,13 @@ export const openSourceContributions: OpenSourceContribution[] = [
     description: "feat: harden FyyUI through v0.13.0",
     status: "merged",
     url: "https://github.com/FyyWannaFly/FyyUI/pull/1",
+  },
+  {
+    repo: "diegosouzapw/OmniRoute",
+    description: "[BUG] Build fails on release/v3.8.0 — missing src/domain/modelAvailability",
+    status: "closed",
+    kind: "issue",
+    url: "https://github.com/diegosouzapw/OmniRoute/issues/2160",
   },
 ];
 
