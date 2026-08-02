@@ -31,9 +31,12 @@ describe("ResumePage", () => {
     expect(screen.queryByText("Proficient")).toBeNull();
   });
 
-  it("renders no interactive elements - static printable document only", () => {
+  it("renders contact links in the header but no buttons", () => {
     render(<ResumePage />);
     expect(screen.queryByRole("button")).toBeNull();
-    expect(screen.queryByRole("link")).toBeNull();
+    expect(screen.getAllByRole("link").length).toBeGreaterThanOrEqual(3);
+    expect(screen.getByRole("link", { name: "GitHub" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Email" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "LinkedIn" })).toBeInTheDocument();
   });
 });
