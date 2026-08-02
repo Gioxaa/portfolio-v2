@@ -59,3 +59,4 @@ scraped_*.html
 /.playwright-mcp/
 deliverables/
 superdesign
+.omo/
