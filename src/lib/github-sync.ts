@@ -42,9 +42,14 @@ export function mapContributions(items: GitHubSearchItem[]): OpenSourceContribut
   });
 }
 
+export interface FetchContributionsOptions {
+  excludeRepos?: string[];
+}
+
 export async function fetchContributions(
   username: string,
-  token?: string
+  token?: string,
+  options: FetchContributionsOptions = {}
 ): Promise<OpenSourceContribution[]> {
   const headers: Record<string, string> = {
     Accept: "application/vnd.github+json",
@@ -97,5 +102,14 @@ export async function fetchContributions(
     await sleep(PAGE_DELAY_MS);
   }
 
-  return mapContributions(all);
+  const excluded = new Set(options.excludeRepos ?? []);
+  const ownPrefix = `${username}/`;
+  const filtered = all.filter(
+    (item) => {
+      const repo = item.repository_url.split("/repos/")[1];
+      return !repo.startsWith(ownPrefix) && !excluded.has(repo);
+    }
+  );
+
+  return mapContributions(filtered);
 }

@@ -115,83 +115,11 @@ export const githubContributions: OpenSourceContribution[] = [
     "kind": "pr"
   },
   {
-    "repo": "Gioxaa/9router",
-    "description": "perf(dashboard): single shared timer for RecentRequests TimeAgo cells",
-    "status": "open",
-    "url": "https://github.com/Gioxaa/9router/pull/4",
-    "date": "2026-05-07",
-    "kind": "pr"
-  },
-  {
-    "repo": "Gioxaa/9router",
-    "description": "fix(ui): show \"Unlimited requests\" instead of \"0 / 0\" for unlimited quotas",
-    "status": "open",
-    "url": "https://github.com/Gioxaa/9router/pull/3",
-    "date": "2026-05-07",
-    "kind": "pr"
-  },
-  {
-    "repo": "Gioxaa/9router",
-    "description": "fix(stream): emit translated final chunk for non-Ollama streaming targets",
-    "status": "open",
-    "url": "https://github.com/Gioxaa/9router/pull/2",
-    "date": "2026-05-06",
-    "kind": "pr"
-  },
-  {
-    "repo": "Gioxaa/9router",
-    "description": "fix(translator): flatten all-text content arrays to string (OpenAI spec)",
-    "status": "open",
-    "url": "https://github.com/Gioxaa/9router/pull/1",
-    "date": "2026-05-06",
-    "kind": "pr"
-  },
-  {
-    "repo": "Gioxaa/mailbucket",
-    "description": "fix: use CSS variable for success badge foreground color",
-    "status": "open",
-    "url": "https://github.com/Gioxaa/mailbucket/pull/1",
-    "date": "2026-05-06",
-    "kind": "pr"
-  },
-  {
-    "repo": "Gioxaa/tempmail-server",
-    "description": "fix: wire Tempmail config fields to database layer",
-    "status": "open",
-    "url": "https://github.com/Gioxaa/tempmail-server/pull/1",
-    "date": "2026-05-06",
-    "kind": "pr"
-  },
-  {
-    "repo": "Gioxaa/portfolio-v2",
-    "description": "Full polish portfolio quality pass",
-    "status": "merged",
-    "url": "https://github.com/Gioxaa/portfolio-v2/pull/1",
-    "date": "2026-05-03",
-    "kind": "pr"
-  },
-  {
     "repo": "Puri12/opencode-discord-presence",
     "description": "fix: harden Discord presence plugin lifecycle and docs",
     "status": "merged",
     "url": "https://github.com/Puri12/opencode-discord-presence/pull/1",
     "date": "2026-04-14",
-    "kind": "pr"
-  },
-  {
-    "repo": "AdityaNugrahaPS/Algoritma-Pemrograman-TI-C",
-    "description": "pull Muhammad Reyhan",
-    "status": "merged",
-    "url": "https://github.com/AdityaNugrahaPS/Algoritma-Pemrograman-TI-C/pull/26",
-    "date": "2026-02-03",
-    "kind": "pr"
-  },
-  {
-    "repo": "Gioxaa/Penggunaan-Git-dan-Github",
-    "description": "Create tes.py",
-    "status": "merged",
-    "url": "https://github.com/Gioxaa/Penggunaan-Git-dan-Github/pull/1",
-    "date": "2026-01-31",
     "kind": "pr"
   }
 ];

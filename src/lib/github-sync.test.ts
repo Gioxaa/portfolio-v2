@@ -207,4 +207,80 @@ describe("fetchContributions", () => {
     expect(fetchMock).toHaveBeenCalledTimes(2);
     vi.unstubAllGlobals();
   });
+
+  it("excludes contributions to the user's own repositories", async () => {
+    const items: GitHubSearchItem[] = [
+      {
+        number: 4,
+        title: "perf(dashboard): single shared timer",
+        state: "open",
+        created_at: "2026-05-09T00:00:00Z",
+        html_url: "https://github.com/Gioxaa/9router/pull/4",
+        repository_url: "https://api.github.com/repos/Gioxaa/9router",
+        pull_request: { merged_at: null },
+      },
+      {
+        number: 9171,
+        title: "fix(translator): translate Codex agent messages",
+        state: "open",
+        created_at: "2026-08-01T00:00:00Z",
+        html_url: "https://github.com/diegosouzapw/OmniRoute/pull/9171",
+        repository_url: "https://api.github.com/repos/diegosouzapw/OmniRoute",
+        pull_request: { merged_at: null },
+      },
+    ];
+
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({ items, total_count: 2 }),
+      })
+    );
+
+    const result = await fetchContributions("Gioxaa");
+
+    expect(result).toHaveLength(1);
+    expect(result[0].repo).toBe("diegosouzapw/OmniRoute");
+    vi.unstubAllGlobals();
+  });
+
+  it("excludes repositories listed in excludeRepos", async () => {
+    const items: GitHubSearchItem[] = [
+      {
+        number: 26,
+        title: "pull Muhammad Reyhan",
+        state: "closed",
+        created_at: "2026-01-01T00:00:00Z",
+        html_url: "https://github.com/AdityaNugrahaPS/Algoritma-Pemrograman-TI-C/pull/26",
+        repository_url: "https://api.github.com/repos/AdityaNugrahaPS/Algoritma-Pemrograman-TI-C",
+        pull_request: { merged_at: "2026-01-02T00:00:00Z" },
+      },
+      {
+        number: 10852,
+        title: "fix(mobile): recover relay",
+        state: "open",
+        created_at: "2026-07-27T00:00:00Z",
+        html_url: "https://github.com/stablyai/orca/pull/10852",
+        repository_url: "https://api.github.com/repos/stablyai/orca",
+        pull_request: { merged_at: null },
+      },
+    ];
+
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({ items, total_count: 2 }),
+      })
+    );
+
+    const result = await fetchContributions("Gioxaa", undefined, {
+      excludeRepos: ["AdityaNugrahaPS/Algoritma-Pemrograman-TI-C"],
+    });
+
+    expect(result).toHaveLength(1);
+    expect(result[0].repo).toBe("stablyai/orca");
+    vi.unstubAllGlobals();
+  });
 });
