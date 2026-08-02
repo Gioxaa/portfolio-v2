@@ -1,6 +1,5 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { openSourceContributions } from "@/content/profile";
 import ResumePage from "./page";
 
 describe("ResumePage", () => {
@@ -18,12 +17,10 @@ describe("ResumePage", () => {
     expect(screen.getByText("CRITICAL")).toBeInTheDocument();
   });
 
-  it("renders open source contributions grouped by repo", () => {
+  it("mentions open-source contributions in the summary, not as a section", () => {
     render(<ResumePage />);
-    expect(screen.getByText("Open Source Contributions")).toBeInTheDocument();
-    expect(screen.getAllByText(/diegosouzapw\/OmniRoute/i).length).toBeGreaterThan(0);
-    const merged = openSourceContributions.filter((c) => c.status === "merged").length;
-    expect(screen.getByText(new RegExp(`${merged} pull requests merged`))).toBeInTheDocument();
+    expect(screen.queryByText("Open Source Contributions")).toBeNull();
+    expect(screen.getByText(/open-source PRs merged into third-party projects/i)).toBeInTheDocument();
   });
 
   it("renders featured project and skills without level badges", () => {
