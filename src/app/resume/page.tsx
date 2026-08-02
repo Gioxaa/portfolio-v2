@@ -1,8 +1,6 @@
 "use client";
 
 import { Container } from "@/components/ui";
-import { Button } from "@/components/ui/button";
-import { IconDownload, IconGitHub } from "@/components/ui/icons";
 import {
   profile,
   openSourceContributions,
@@ -51,7 +49,7 @@ function formatDateRange(start: string, end: string | null): string {
 
 function SectionHeading({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="font-display text-lg font-semibold text-gray-900 mb-2 uppercase tracking-wide border-b border-gray-200 pb-1 print:text-black print:border-gray-400">
+    <h2 className="text-lg font-semibold text-gray-900 mb-2 uppercase tracking-wide border-b border-gray-200 pb-1 print:text-black print:border-gray-400">
       {children}
     </h2>
   );
@@ -78,7 +76,7 @@ export default function ResumePage() {
         <div className="bg-white text-gray-900 print:text-black rounded-2xl border border-[hsl(var(--color-border-strong))] shadow-lg print:rounded-none print:border-0 print:shadow-none">
           <div className="p-8 md:p-10 space-y-6">
             <header className="border-b-2 border-gray-200 pb-6 mb-2 print:border-gray-400">
-              <h1 className="font-display text-3xl font-bold text-gray-900 print:text-black">
+              <h1 className="text-3xl font-bold text-gray-900 print:text-black">
                 {profile.personal.name}
               </h1>
               <p className="text-lg text-gray-600 mt-1 print:text-gray-700">
@@ -87,14 +85,7 @@ export default function ResumePage() {
               <div className="flex flex-wrap gap-x-4 gap-y-1 mt-3 text-sm text-gray-600 print:text-gray-700">
                 <span>{profile.personal.location}</span>
                 {profile.personal.socialLinks.map((link) => (
-                  <a
-                    key={link.platform}
-                    href={link.platform === "email" ? `mailto:${link.url}` : link.url}
-                    className={LINK_TONE}
-                    rel="noopener noreferrer"
-                  >
-                    {link.label}
-                  </a>
+                  <span key={link.platform}>{link.label}</span>
                 ))}
               </div>
             </header>
@@ -185,17 +176,6 @@ export default function ResumePage() {
                           </span>
                         )}
                       </h3>
-                      {project.githubUrl && (
-                        <a
-                          href={project.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={cn("inline-flex items-center gap-1 text-sm", LINK_TONE)}
-                        >
-                          <IconGitHub size={14} />
-                          <span className="ml-1">Source</span>
-                        </a>
-                      )}
                     </div>
                     <p className="text-sm text-gray-700 mt-1 print:text-gray-800">
                       {project.description}
@@ -284,20 +264,6 @@ export default function ResumePage() {
                 ))}
               </div>
             </section>
-
-            <div className="mt-8 text-center print:hidden">
-              <Button
-                variant="terracotta"
-                size="lg"
-                onClick={() => window.print()}
-              >
-                <IconDownload size={18} />
-                Print Resume
-              </Button>
-              <p className="text-sm text-gray-500 mt-2">
-                Tip: In print dialog, disable &quot;Headers and footers&quot; for clean output
-              </p>
-            </div>
           </div>
         </div>
       </Container>

@@ -34,8 +34,9 @@ describe("ResumePage", () => {
     expect(screen.queryByText("Proficient")).toBeNull();
   });
 
-  it("has a print button using the site Button", () => {
+  it("renders no interactive elements - static printable document only", () => {
     render(<ResumePage />);
-    expect(screen.getByRole("button", { name: /Print Resume/i })).toBeInTheDocument();
+    expect(screen.queryByRole("button")).toBeNull();
+    expect(screen.queryByRole("link")).toBeNull();
   });
 });
