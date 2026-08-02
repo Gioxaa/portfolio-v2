@@ -16,6 +16,8 @@ import { ExternalLink } from "@/components/ui/external-link";
 import { Marquee } from "@/components/ui/marquee";
 import { CountUp } from "@/components/ui/count-up";
 import { Sparkline } from "@/components/ui/sparkline";
+import { BarSparkline } from "@/components/ui/bar-sparkline";
+import { ProgressRing } from "@/components/ui/progress-ring";
 import {
   IconArrowRight,
   IconMapPin,
@@ -221,7 +223,32 @@ export function HeroSection() {
                     <div className="mt-2 text-xs md:text-sm text-[hsl(var(--color-text-secondary))] uppercase tracking-wider">
                       {stat.label}
                     </div>
-                    {index === stats.length - 1 && (
+                    {index === 0 && (
+                      <BarSparkline
+                        data-testid="stat-bar"
+                        data={[3, 5, 8, 12, 18, 25, 31, 37]}
+                        className="mt-3 h-10"
+                        ariaLabel="Public repos growth"
+                      />
+                    )}
+                    {index === 1 && (
+                      <ProgressRing
+                        data-testid="stat-ring"
+                        value={4}
+                        max={5}
+                        className="mt-3"
+                        ariaLabel="Years experience progress"
+                      />
+                    )}
+                    {index === 2 && (
+                      <Sparkline
+                        data-testid="stat-area"
+                        data={[1, 2, 3, 4, 5, 6]}
+                        className="mt-3 h-10"
+                        ariaLabel="Certifications growth"
+                      />
+                    )}
+                    {index === 3 && (
                       <Sparkline
                         data-testid="stat-sparkline"
                         data={[2, 5, 8, 12, 15, 17]}

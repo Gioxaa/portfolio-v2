@@ -10,6 +10,10 @@ describe("HeroSection", () => {
     ).toBeInTheDocument();
     expect(screen.getAllByTestId("stat-cell").length).toBeGreaterThanOrEqual(3);
     expect(screen.getAllByTestId("stat-count").length).toBeGreaterThanOrEqual(3);
+    expect(screen.getByTestId("stat-bar")).toBeInTheDocument();
+    expect(screen.getByTestId("stat-ring")).toBeInTheDocument();
+    expect(screen.getByTestId("stat-area")).toBeInTheDocument();
     expect(screen.getByTestId("stat-sparkline")).toBeInTheDocument();
+    expect(screen.getAllByRole("img").length).toBeGreaterThanOrEqual(4);
   });
 });
