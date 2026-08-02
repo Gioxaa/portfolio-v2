@@ -49,12 +49,19 @@ export interface SkillCategory {
   name: string;
   description: string;
   skills: Skill[];
+  relatedProjects?: RelatedProject[];
+}
+
+export interface RelatedProject {
+  label: string;
+  url: string;
 }
 
 export interface Skill {
   name: string;
   level: "Familiar" | "Proficient" | "Expert";
   yearsUsed?: number;
+  description?: string;
 }
 
 export interface Project {
@@ -258,30 +265,37 @@ export const profile: ProfileData = {
     {
       name: "Programming",
       description: "Web development technologies and tools for building modern applications",
+      relatedProjects: [
+        { label: "raso-minang-website", url: "https://github.com/Gioxaa/raso-minang-website" },
+        { label: "portfolio-v2", url: "https://github.com/Gioxaa/portfolio-v2" },
+      ],
       skills: [
         { name: "HTML5", level: "Expert", yearsUsed: 3 },
         { name: "CSS3", level: "Expert", yearsUsed: 3 },
         { name: "JavaScript", level: "Proficient", yearsUsed: 2 },
-        { name: "React", level: "Proficient", yearsUsed: 2 },
-        { name: "Node.js", level: "Proficient", yearsUsed: 2 },
-        { name: "Python", level: "Proficient", yearsUsed: 2 },
+        { name: "React", level: "Proficient", yearsUsed: 2, description: "Hooks, state management, component architecture" },
+        { name: "Node.js", level: "Proficient", yearsUsed: 2, description: "REST APIs, automation tooling" },
+        { name: "Python", level: "Proficient", yearsUsed: 2, description: "Automation, Flask apps, bots" },
         { name: "MySQL", level: "Familiar", yearsUsed: 1 },
-        { name: "Git", level: "Proficient", yearsUsed: 2 },
+        { name: "Git", level: "Proficient", yearsUsed: 2, description: "Branching, rebasing, CI workflows" },
       ],
     },
     {
       name: "Cybersecurity",
       description: "Web application security testing and vulnerability research",
+      relatedProjects: [
+        { label: "Bug Hunting Journal", url: "#security" },
+      ],
       skills: [
-        { name: "SSRF", level: "Proficient", yearsUsed: 1 },
+        { name: "SSRF", level: "Proficient", yearsUsed: 1, description: "Arbitrary file read via file:// — CVSS 10.0 finding" },
         { name: "Command Injection", level: "Proficient", yearsUsed: 1 },
-        { name: "Remote Code Execution", level: "Familiar", yearsUsed: 1 },
+        { name: "Remote Code Execution", level: "Familiar", yearsUsed: 1, description: "File-upload to RCE chain (source-code analysis)" },
         { name: "SQL Injection", level: "Proficient", yearsUsed: 2 },
         { name: "XSS Attacks", level: "Proficient", yearsUsed: 2 },
-        { name: "IDOR", level: "Proficient", yearsUsed: 2 },
+        { name: "IDOR", level: "Proficient", yearsUsed: 2, description: "Object-level authorization flaws" },
         { name: "CSRF Token Reuse", level: "Familiar", yearsUsed: 1 },
         { name: "File Upload Bypass", level: "Familiar", yearsUsed: 1 },
-        { name: "API Security Testing", level: "Proficient", yearsUsed: 1 },
+        { name: "API Security Testing", level: "Proficient", yearsUsed: 1, description: "Auth bypass, payment callback forgery" },
         { name: "Vulnerability Assessment", level: "Proficient", yearsUsed: 2 },
         { name: "Security Headers", level: "Familiar", yearsUsed: 1 },
       ],
@@ -289,17 +303,21 @@ export const profile: ProfileData = {
     {
       name: "AI & Tooling",
       description: "Configuring and orchestrating AI coding agents — harnesses, protocols, and tooling",
+      relatedProjects: [
+        { label: "OmniRoute", url: "https://github.com/Gioxaa/OmniRoute" },
+        { label: "opencode-discord-presence", url: "https://github.com/Gioxaa/opencode-discord-presence" },
+      ],
       skills: [
-        { name: "Agent Harness Configuration (OpenCode, Claude Code, Codex CLI)", level: "Expert", yearsUsed: 2 },
-        { name: "MCP (Model Context Protocol)", level: "Proficient", yearsUsed: 1 },
-        { name: "LSP (Language Server Protocol)", level: "Proficient", yearsUsed: 1 },
-        { name: "Multi-Agent Orchestration", level: "Proficient", yearsUsed: 1 },
-        { name: "AI Gateway & Model Routing", level: "Proficient", yearsUsed: 1 },
+        { name: "Agent Harness Configuration (OpenCode, Claude Code, Codex CLI)", level: "Expert", yearsUsed: 2, description: "Configs, hooks, skills, permissions" },
+        { name: "MCP (Model Context Protocol)", level: "Proficient", yearsUsed: 1, description: "Server/client setup; MCP fixes upstream (OmniRoute)" },
+        { name: "LSP (Language Server Protocol)", level: "Proficient", yearsUsed: 1, description: "Language servers & editor tooling" },
+        { name: "Multi-Agent Orchestration", level: "Proficient", yearsUsed: 1, description: "Parallel agents, subagents, review loops" },
+        { name: "AI Gateway & Model Routing", level: "Proficient", yearsUsed: 1, description: "OmniRoute: 160+ providers, auto-fallback" },
         { name: "LLM APIs (OpenAI/Claude/Gemini)", level: "Proficient", yearsUsed: 2 },
-        { name: "Agent Hooks & Skills", level: "Proficient", yearsUsed: 1 },
-        { name: "Prompt Engineering", level: "Proficient", yearsUsed: 2 },
-        { name: "Token Optimization", level: "Proficient", yearsUsed: 1 },
-        { name: "Session Management & Continuation", level: "Proficient", yearsUsed: 1 },
+        { name: "Agent Hooks & Skills", level: "Proficient", yearsUsed: 1, description: "Custom hooks, guardrails, verify loops" },
+        { name: "Prompt Engineering", level: "Proficient", yearsUsed: 2, description: "System prompts, few-shot, structured output" },
+        { name: "Token Optimization", level: "Proficient", yearsUsed: 1, description: "Compression, caching, context budgeting" },
+        { name: "Session Management & Continuation", level: "Proficient", yearsUsed: 1, description: "Session resume, transcript continuity" },
       ],
     },
     {
