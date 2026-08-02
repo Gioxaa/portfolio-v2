@@ -9,7 +9,7 @@ import { forwardRef, cloneElement, isValidElement, Children } from "react";
 import { cn } from "@/lib/utils";
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: "primary" | "secondary" | "ghost" | "outline";
+  variant?: "primary" | "secondary" | "ghost" | "outline" | "terracotta";
   size?: "sm" | "md" | "lg";
   /** Render as the child element instead of a button */
   asChild?: boolean;
@@ -45,6 +45,11 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         "border border-[hsl(var(--color-border))]",
         "text-[hsl(var(--color-text))]",
         "hover:bg-[hsl(var(--color-surface))] hover:border-[hsl(var(--color-accent))]",
+        "active:scale-[0.98]",
+      ],
+      variant === "terracotta" && [
+        "bg-[hsl(var(--color-terracotta))] text-[hsl(0 0% 100%)]",
+        "hover:bg-[hsl(var(--color-terracotta-hover))]",
         "active:scale-[0.98]",
       ],
 

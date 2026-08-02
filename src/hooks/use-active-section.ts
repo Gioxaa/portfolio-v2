@@ -15,7 +15,7 @@ import { useState, useEffect, useRef } from "react";
  * @param sectionIds - Array of section element IDs to observe
  * @returns The ID of the currently active section
  */
-export function useActiveSection(sectionIds: string[]): string {
+export function useActiveSection(sectionIds: readonly string[]): string {
   const [activeSection, setActiveSection] = useState<string>(sectionIds[0] || "");
   const observer = useRef<IntersectionObserver | null>(null);
   

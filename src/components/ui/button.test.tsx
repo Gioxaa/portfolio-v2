@@ -52,4 +52,11 @@ describe("Button", () => {
 
     expect(onClick).not.toHaveBeenCalled();
   });
+
+  it("renders the terracotta variant with terracotta background classes", () => {
+    render(<Button variant="terracotta">Hire me</Button>);
+    const button = screen.getByRole("button", { name: "Hire me" });
+    expect(button).toHaveClass("bg-[hsl(var(--color-terracotta))]");
+    expect(button).toHaveClass("hover:bg-[hsl(var(--color-terracotta-hover))]");
+  });
 });

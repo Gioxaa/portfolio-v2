@@ -49,12 +49,19 @@ export interface SkillCategory {
   name: string;
   description: string;
   skills: Skill[];
+  relatedProjects?: RelatedProject[];
+}
+
+export interface RelatedProject {
+  label: string;
+  url: string;
 }
 
 export interface Skill {
   name: string;
   level: "Familiar" | "Proficient" | "Expert";
   yearsUsed?: number;
+  description?: string;
 }
 
 export interface Project {
@@ -105,6 +112,15 @@ export interface WorkExperience {
   technologies: string[];
 }
 
+export interface OpenSourceContribution {
+  repo: string;
+  description: string;
+  status: "merged" | "open" | "closed";
+  url: string;
+  date: string;
+  kind?: "pr" | "issue";
+}
+
 export interface ProfileData {
   personal: {
     name: string;
@@ -138,14 +154,13 @@ export const profile: ProfileData = {
     name: "Muhammad Reyhan",
     title: "Cybersecurity Enthusiast",
     roles: [
-      "Backend Developer",
-      "Cloud & Infrastructure Management",
-      "Bug Bounty Hunter",
-      "Cybersecurity Enthusiast",
+      "Independent Developer",
+      "Security Researcher",
+      "AI Tooling Builder",
     ],
     location: "Pekanbaru, Riau",
-    bio: "Self-taught high school graduate building a career in technology. I develop skills in programming, cloud computing, and cybersecurity bug bounty. Ready to contribute to dynamic teams and real projects. My journey combines hands-on learning with practical application, focusing on web development, security research, and AI integration.",
-    shortBio: "Self-taught developer building a career in tech. Bug bounty hunter by passion.",
+    bio: "Security-focused developer with 4+ years of hands-on building: 17 vulnerabilities disclosed through responsible disclosure (including a CVSS 10.0 finding), 14+ pull requests merged into third-party open-source projects, and 37 public repositories shipped. Currently studying Informatics at Universitas Riau. I combine software engineering with a security-first mindset — building production web apps, hardening systems, and documenting my work in public. What I bring to a team: proven independent learning, a track record of shipping real code others trust, and an eye for the vulnerabilities most developers miss.",
+    shortBio: "I learn in public and ship what I build — across AI tooling, security research, and open source. I find real bugs and build real products.",
     resumeUrl: "/resume",
     startYear: 2022,
     socialLinks: [
@@ -168,9 +183,10 @@ export const profile: ProfileData = {
   },
 
   stats: [
-    { value: 10, label: "Projects Shipped", suffix: "+" },
-    { value: 3, label: "Years Experience", suffix: "+" },
-    { value: 5, label: "Certifications", suffix: "+" },
+    { value: 37, label: "Public Repos" },
+    { value: 4, label: "Years Experience", suffix: "+" },
+    { value: 6, label: "Certifications", suffix: "+" },
+    { value: 17, label: "Security Findings" },
   ],
 
   education: [
@@ -180,7 +196,7 @@ export const profile: ProfileData = {
       field: "Science",
       startYear: 2022,
       endYear: 2025,
-      description: "Self-taught programming and cybersecurity alongside formal education.",
+      description: "Foundation in science; taught myself programming and cybersecurity alongside formal studies — building projects and finding real vulnerabilities before university.",
     },
     {
       institution: "Universitas Riau",
@@ -188,7 +204,7 @@ export const profile: ProfileData = {
       field: "Informatics",
       startYear: 2025,
       endYear: null,
-      description: "Currently pursuing a degree in Informatics, focusing on software engineering and artificial intelligence.",
+      description: "Pursuing Informatics with a focus on software engineering, artificial intelligence, and application security.",
     }
   ],
 
@@ -198,25 +214,31 @@ export const profile: ProfileData = {
       role: "Secretary",
       startDate: "2023-10",
       endDate: "2024-11",
-      description: "Managing organizational documentation and coordinating student activities.",
+      description: "Managed organizational documentation and coordinated student activities across multiple committees.",
     },
     {
       name: "Computer Journalism Club",
       role: "Head of Computer Journalism",
       startDate: "2022-10",
       endDate: "2024-11",
-      description: "Leading the club in creating digital content and covering school events.",
+      description: "Led a team producing digital content and covering school events — scheduling, editing, and publishing.",
     },
     {
       name: "SMANung Intelligence Team",
       role: "Member",
       startDate: "2022-10",
       endDate: "2023-11",
-      description: "Participating in academic competitions and knowledge-sharing activities.",
+      description: "Competed in academic olympiads and facilitated knowledge-sharing sessions with peers.",
     },
   ],
 
   achievements: [
+    {
+      title: "Critical Vulnerability Research",
+      description:
+        "17 findings disclosed in a bug bounty program — including SSRF with arbitrary file read (CVSS 10.0), full server credential leak, and an RCE path — via responsible disclosure.",
+      year: 2026,
+    },
     {
       title: "3rd Place in Journalism Competition",
       description: "Rokan Hulu Regency Level",
@@ -242,62 +264,97 @@ export const profile: ProfileData = {
   skillCategories: [
     {
       name: "Programming",
-      description: "Web development technologies and tools for building modern applications",
+      description: "Web development technologies for building modern, accessible applications",
+      relatedProjects: [
+        { label: "raso-minang-website", url: "https://github.com/Gioxaa/raso-minang-website" },
+        { label: "portfolio-v2", url: "https://github.com/Gioxaa/portfolio-v2" },
+      ],
       skills: [
-        { name: "HTML5", level: "Expert", yearsUsed: 3 },
-        { name: "CSS3", level: "Expert", yearsUsed: 3 },
-        { name: "JavaScript", level: "Proficient", yearsUsed: 2 },
-        { name: "React", level: "Proficient", yearsUsed: 2 },
-        { name: "Node.js", level: "Proficient", yearsUsed: 2 },
-        { name: "Python", level: "Proficient", yearsUsed: 2 },
-        { name: "MySQL", level: "Familiar", yearsUsed: 1 },
-        { name: "Git", level: "Proficient", yearsUsed: 2 },
+        { name: "HTML5", level: "Expert", yearsUsed: 3, description: "Semantic markup, forms, canvas, accessible structure" },
+        { name: "CSS3", level: "Expert", yearsUsed: 3, description: "Flexbox/Grid layouts, custom properties, responsive design, animations" },
+        { name: "JavaScript", level: "Proficient", yearsUsed: 2, description: "ES2024+, async patterns, DOM APIs, automation scripts" },
+        { name: "React", level: "Proficient", yearsUsed: 2, description: "Hooks, state management, component architecture" },
+        { name: "Node.js", level: "Proficient", yearsUsed: 2, description: "REST APIs, automation tooling" },
+        { name: "Python", level: "Proficient", yearsUsed: 2, description: "Automation, Flask apps, bots" },
+        { name: "MySQL", level: "Familiar", yearsUsed: 1, description: "Schema design, indexed queries, relational modeling" },
+        { name: "Git", level: "Proficient", yearsUsed: 2, description: "Branching, rebasing, CI workflows" },
       ],
     },
     {
       name: "Cybersecurity",
-      description: "Web application security testing and vulnerability research",
+      description: "Offensive & defensive security testing with responsible disclosure experience",
+      relatedProjects: [
+        { label: "Bug Hunting Journal", url: "#security" },
+      ],
       skills: [
-        { name: "SQL Injection", level: "Proficient", yearsUsed: 2 },
-        { name: "XSS Attacks", level: "Proficient", yearsUsed: 2 },
-        { name: "IDOR", level: "Proficient", yearsUsed: 2 },
-        { name: "SSRF", level: "Familiar", yearsUsed: 1 },
-        { name: "CSRF Token Reuse", level: "Familiar", yearsUsed: 1 },
-        { name: "File Upload Bypass", level: "Familiar", yearsUsed: 1 },
-        { name: "Vulnerability Assessment", level: "Proficient", yearsUsed: 2 },
-        { name: "Security Headers", level: "Familiar", yearsUsed: 1 },
+        { name: "SSRF", level: "Proficient", yearsUsed: 1, description: "Arbitrary file read via file:// — CVSS 10.0 finding" },
+        { name: "Command Injection", level: "Proficient", yearsUsed: 1, description: "Detection & exploitation of shell execution paths" },
+        { name: "Remote Code Execution", level: "Familiar", yearsUsed: 1, description: "File-upload to RCE chain (source-code analysis)" },
+        { name: "SQL Injection", level: "Proficient", yearsUsed: 2, description: "Union-based, blind & time-based detection techniques" },
+        { name: "XSS Attacks", level: "Proficient", yearsUsed: 2, description: "Stored, reflected & DOM-based vector testing" },
+        { name: "IDOR", level: "Proficient", yearsUsed: 2, description: "Object-level authorization flaws" },
+        { name: "CSRF Token Reuse", level: "Familiar", yearsUsed: 1, description: "Token validation gaps & state-changing request forgery" },
+        { name: "File Upload Bypass", level: "Familiar", yearsUsed: 1, description: "Extension & MIME validation bypass testing" },
+        { name: "API Security Testing", level: "Proficient", yearsUsed: 1, description: "Auth bypass, payment callback forgery" },
+        { name: "Vulnerability Assessment", level: "Proficient", yearsUsed: 2, description: "OWASP-aligned recon, mapping, PoC validation" },
+        { name: "Security Headers", level: "Familiar", yearsUsed: 1, description: "CSP, HSTS, X-Frame-Options audit & hardening" },
+      ],
+    },
+    {
+      name: "AI & Tooling",
+      description: "Configuring and orchestrating AI coding agents — harnesses, protocols, and tooling",
+      relatedProjects: [
+        { label: "OmniRoute", url: "https://github.com/Gioxaa/OmniRoute" },
+        { label: "opencode-discord-presence", url: "https://github.com/Gioxaa/opencode-discord-presence" },
+      ],
+      skills: [
+        { name: "Agent Harness Configuration (OpenCode, Claude Code, Codex CLI)", level: "Expert", yearsUsed: 2, description: "Configs, hooks, skills, permissions" },
+        { name: "MCP (Model Context Protocol)", level: "Proficient", yearsUsed: 1, description: "Server/client setup; MCP fixes upstream (OmniRoute)" },
+        { name: "LSP (Language Server Protocol)", level: "Proficient", yearsUsed: 1, description: "Language servers & editor tooling" },
+        { name: "Multi-Agent Orchestration", level: "Proficient", yearsUsed: 1, description: "Parallel agents, subagents, review loops" },
+        { name: "AI Gateway & Model Routing", level: "Proficient", yearsUsed: 1, description: "OmniRoute: 160+ providers, auto-fallback" },
+        { name: "LLM APIs (OpenAI/Claude/Gemini)", level: "Proficient", yearsUsed: 2, description: "Chat, reasoning & vision models — streaming, tool use" },
+        { name: "Agent Hooks & Skills", level: "Proficient", yearsUsed: 1, description: "Custom hooks, guardrails, verify loops" },
+        { name: "Prompt Engineering", level: "Proficient", yearsUsed: 2, description: "System prompts, few-shot, structured output" },
+        { name: "Token Optimization", level: "Proficient", yearsUsed: 1, description: "Compression, caching, context budgeting" },
+        { name: "Session Management & Continuation", level: "Proficient", yearsUsed: 1, description: "Session resume, transcript continuity" },
       ],
     },
     {
       name: "Microsoft Office & Editing",
-      description: "Document creation, data analysis, and creative editing",
+      description: "Documentation, data analysis, and creative editing for clear communication",
       skills: [
-        { name: "Microsoft Word", level: "Expert", yearsUsed: 4 },
-        { name: "Microsoft Excel", level: "Proficient", yearsUsed: 3 },
-        { name: "Microsoft PowerPoint", level: "Expert", yearsUsed: 4 },
-        { name: "Canva", level: "Proficient", yearsUsed: 2 },
-        { name: "Photoshop", level: "Familiar", yearsUsed: 1 },
-        { name: "Figma", level: "Familiar", yearsUsed: 1 },
-        { name: "Notion", level: "Familiar", yearsUsed: 2 },
+        { name: "Microsoft Word", level: "Expert", yearsUsed: 4, description: "Document formatting, templates, mail merge" },
+        { name: "Microsoft Excel", level: "Proficient", yearsUsed: 3, description: "Formulas, pivot tables, data analysis" },
+        { name: "Microsoft PowerPoint", level: "Expert", yearsUsed: 4, description: "Presentation design & storytelling decks" },
+        { name: "Canva", level: "Proficient", yearsUsed: 2, description: "Social media & marketing graphics" },
+        { name: "Photoshop", level: "Familiar", yearsUsed: 1, description: "Image editing & retouching" },
+        { name: "Figma", level: "Familiar", yearsUsed: 1, description: "UI mockups & design collaboration" },
+        { name: "Notion", level: "Familiar", yearsUsed: 2, description: "Knowledge base & project documentation" },
       ],
     },
     {
       name: "Cloud & Infrastructure",
-      description: "Cloud computing platforms and infrastructure management",
+      description: "Cloud platforms and infrastructure management for production deployments",
+      relatedProjects: [
+        { label: "keygen-roblox", url: "https://github.com/Gioxaa/keygen-roblox" },
+        { label: "mobilesocks-changeip-scheduled", url: "https://github.com/Gioxaa/mobilesocks-changeip-scheduled" },
+        { label: "portfolio-v2", url: "https://github.com/Gioxaa/portfolio-v2" },
+      ],
       skills: [
-        { name: "AWS", level: "Familiar", yearsUsed: 1 },
-        { name: "Google Cloud", level: "Familiar", yearsUsed: 1 },
-        { name: "Docker", level: "Familiar", yearsUsed: 1 },
-        { name: "Digital Ocean", level: "Proficient", yearsUsed: 2 },
-        { name: "Azure", level: "Familiar", yearsUsed: 1 },
-        { name: "Kubernetes", level: "Familiar", yearsUsed: 1 },
-        { name: "Linux", level: "Proficient", yearsUsed: 2 },
-        { name: "Nginx", level: "Familiar", yearsUsed: 1 },
-        { name: "Apache", level: "Familiar", yearsUsed: 1 },
-        { name: "Cloudflare", level: "Familiar", yearsUsed: 1 },
-        { name: "Vercel", level: "Familiar", yearsUsed: 1 },
-        { name: "Netlify", level: "Familiar", yearsUsed: 1 },
-        { name: "Firebase", level: "Familiar", yearsUsed: 1 },
+        { name: "AWS", level: "Familiar", yearsUsed: 1, description: "EC2, S3, IAM — core service provisioning" },
+        { name: "Google Cloud", level: "Familiar", yearsUsed: 1, description: "Compute & storage fundamentals" },
+        { name: "Docker", level: "Familiar", yearsUsed: 1, description: "Containerized apps, multi-stage builds, compose" },
+        { name: "Digital Ocean", level: "Proficient", yearsUsed: 2, description: "Droplets, managed databases, networking" },
+        { name: "Azure", level: "Familiar", yearsUsed: 1, description: "Cloud service fundamentals" },
+        { name: "Kubernetes", level: "Familiar", yearsUsed: 1, description: "Pods, deployments, services, scaling" },
+        { name: "Linux", level: "Proficient", yearsUsed: 2, description: "Server administration, shell scripting, systemd" },
+        { name: "Nginx", level: "Familiar", yearsUsed: 1, description: "Reverse proxy, TLS termination, caching" },
+        { name: "Apache", level: "Familiar", yearsUsed: 1, description: "Virtual hosts & configuration" },
+        { name: "Cloudflare", level: "Familiar", yearsUsed: 1, description: "DNS, CDN, WAF, caching" },
+        { name: "Vercel", level: "Familiar", yearsUsed: 1, description: "Serverless deploys & preview environments" },
+        { name: "Netlify", level: "Familiar", yearsUsed: 1, description: "Static hosting, functions, forms" },
+        { name: "Firebase", level: "Familiar", yearsUsed: 1, description: "Auth, Firestore, hosting" },
       ],
     }
   ],
@@ -306,67 +363,66 @@ export const profile: ProfileData = {
     {
       slug: "raso-minang-website",
       title: "Raso Minang Website",
-      description: "Full-stack restaurant web application for Padang cuisine. Built with Next.js App Router, Radix UI, and Framer Motion. Features menu system, gallery, reservations, and WCAG 2.1 accessibility compliance.",
+      description: "Production-grade full-stack web app for Padang cuisine: menu system, gallery, reservations, and WCAG 2.1 accessibility. Built with Next.js App Router, TypeScript, Radix UI, and Framer Motion.",
       tags: ["Next.js", "TypeScript", "Radix UI", "Framer Motion"],
       featured: true,
       year: 2026,
       githubUrl: "https://github.com/Gioxaa/raso-minang-website",
     },
     {
-      slug: "discord-selfbot-scheduler",
-      title: "Discord SelfBot MessageScheduler",
-      description: "A self-bot for Discord that automatically sends scheduled messages to specified channels with random delays. Supports multi-account management and webhook logging.",
-      tags: ["TypeScript", "discord.js-selfbot-v13", "Automation"],
-      featured: true,
-      year: 2026,
-      githubUrl: "https://github.com/Gioxaa/Discord-SelfBot-MessageScheduler",
-    },
-    {
-      slug: "warranty-stock-bot",
-      title: "Warranty & Stock Bot Discord",
-      description: "Discord bot for customer support tasks including warranty claims, stock management, and providing information about payment methods and premium app terms.",
-      tags: ["Python", "discord.py", "Bot"],
-      featured: true,
-      year: 2024,
-      githubUrl: "https://github.com/Gioxaa/WarrantyAndStockBot-Discord",
+      slug: "keygen-roblox",
+      title: "Roblox Keygen",
+      description: "Self-hosted license server proving security-engineering skills: HWID verification, RS256 JWT, Redis revocation, SQLite audit logs, admin dashboard, Discord integration — Docker-deployable monorepo.",
+      tags: ["TypeScript", "JWT", "Redis", "Docker"],
+      featured: false,
+      year: 2025,
+      githubUrl: "https://github.com/Gioxaa/keygen-roblox",
     },
     {
       slug: "portfolio-v2",
       title: "Portfolio Website",
-      description: "Portfolio v2 built with Next.js App Router, Radix UI, and Framer Motion. Features dark/light theme, accessibility compliance, and WCAG 2.1 accessibility compliance.",
-      tags: ["Next.js", "TypeScript", "Radix UI", "Framer Motion", "Tailwind CSS"],
-      featured: true,
+      description: "This portfolio — Next.js 16, TypeScript, Tailwind 4, custom RAF motion engine, dark/light theme, print-ready resume, and WCAG-accessible — engineered for performance.",
+      tags: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
+      featured: false,
       year: 2026,
       githubUrl: "https://github.com/Gioxaa/portfolio-v2.git",
     },
     {
-      slug: "growtopia-checker",
-      title: "Growtopia Online Checker",
-      description: "Python script to monitor online players in Growtopia and send notifications to Discord via webhook. Useful for server uptime monitoring.",
-      tags: ["Python", "Webhooks", "Automation"],
+      slug: "roblox-hwidkey",
+      title: "Roblox HWID Key",
+      description: "Self-hosted license infrastructure: HWID verification, JWT tokens, audit logs, admin dashboard, and optional Discord slash commands.",
+      tags: ["JavaScript", "JWT", "License"],
       featured: false,
       year: 2025,
-      githubUrl: "https://github.com/Gioxaa/growtopia-online-checker-webhook",
+      githubUrl: "https://github.com/Gioxaa/roblox-hwidkey",
     },
     {
-      slug: "discordbot-community-v2",
-      title: "Discord Community Bot v2",
-      description: "A modular Discord bot for community servers, featuring command handling, event management, and utility functions. Built for easy customization.",
-      tags: ["JavaScript", "discord.js", "Bot"],
+      slug: "autorename",
+      title: "AutoRename",
+      description: "Flask web app that splits PDFs and auto-renames files by content keywords — drag-drop upload, preview, batch processing, and ZIP download.",
+      tags: ["Python", "Flask", "PDF"],
       featured: false,
       year: 2025,
-      githubUrl: "https://github.com/Gioxaa/discordbot-community-v2",
+      githubUrl: "https://github.com/Gioxaa/AutoRename",
     },
     {
-      slug: "keygen-roblox",
-      title: "Roblox Keygen",
-      description: "Key generation system for Roblox applications with TypeScript backend.",
-      tags: ["TypeScript", "Roblox", "API"],
+      slug: "warranty-stock-bot",
+      title: "Warranty & Stock Bot Discord",
+      description: "Discord support bot handling warranty claims, stock management, and payment information — built to reduce manual support workload.",
+      tags: ["Python", "discord.py", "Bot"],
+      featured: false,
+      year: 2024,
+      githubUrl: "https://github.com/Gioxaa/WarrantyAndStockBot-Discord",
+    },
+    {
+      slug: "socksv5-proxy",
+      title: "SOCKS5 Proxy Server",
+      description: "SOCKS5 proxy server with username/password authentication — Node.js implementation with practical networking fundamentals.",
+      tags: ["JavaScript", "Node.js", "Networking"],
       featured: false,
       year: 2025,
-      githubUrl: "https://github.com/Gioxaa/keygen_roblox",
+      githubUrl: "https://github.com/Gioxaa/socksv5-proxy",
     },
-
   ],
 
   certificates: [
@@ -416,6 +472,16 @@ export const profile: ProfileData = {
 
   bugHunting: [
     {
+      id: "cebanmatters-2026",
+      title: "cebanmatters.com — Vulnerability Disclosure",
+      platform: "cebanmatters.com (bug bounty)",
+      severity: "critical",
+      date: "2026-02",
+      description:
+        "17 vulnerabilities disclosed (6 critical, 9 high, 2 medium), including SSRF arbitrary file read (CVSS 10.0) leading to full .env credential leak, payment callback forgery with zero signature verification, production payment gateway key exposure, mass user data leak (1,114 accounts), and admin file upload leading to a Remote Code Execution path (CVSS 9.1). Responsible disclosure.",
+      tags: ["SSRF", "CVSS 10.0", "RCE", "responsible disclosure", "Laravel"],
+    },
+    {
       id: "bug-bounty-2025",
       title: "DPRD Prov Riau",
       platform: "DPRD Prov Riau",
@@ -428,6 +494,108 @@ export const profile: ProfileData = {
 
   workExperience: [],
 };
+
+export const openSourceContributions: OpenSourceContribution[] = [
+  {
+    repo: "diegosouzapw/OmniRoute",
+    description: "fix(translator): translate Codex agent messages for Chat",
+    status: "open",
+    date: "2026-08-01",
+    url: "https://github.com/diegosouzapw/OmniRoute/pull/9171",
+  },
+  {
+    repo: "diegosouzapw/OmniRoute",
+    description: "fix(mcp): prevent Node 24 MCP startup crash from auth cycle",
+    status: "open",
+    date: "2026-08-01",
+    url: "https://github.com/diegosouzapw/OmniRoute/pull/9162",
+  },
+  {
+    repo: "diegosouzapw/OmniRoute",
+    description: "fix(openai-responses): emit reasoning summary as delta.reasoning",
+    status: "merged",
+    date: "2026-05-11",
+    url: "https://github.com/diegosouzapw/OmniRoute/pull/2159",
+  },
+  {
+    repo: "diegosouzapw/OmniRoute",
+    description: "fix(openai-responses): propagate include so chat clients stream",
+    status: "merged",
+    date: "2026-05-11",
+    url: "https://github.com/diegosouzapw/OmniRoute/pull/2154",
+  },
+  {
+    repo: "diegosouzapw/OmniRoute",
+    description: "fix(kiro): avoid treating high-traffic 429s as quota exhaustion",
+    status: "merged",
+    date: "2026-05-11",
+    url: "https://github.com/diegosouzapw/OmniRoute/pull/2153",
+  },
+  {
+    repo: "diegosouzapw/OmniRoute",
+    description: "fix(kiro): synthesize tools schema when history references them",
+    status: "merged",
+    date: "2026-05-11",
+    url: "https://github.com/diegosouzapw/OmniRoute/pull/2149",
+  },
+  {
+    repo: "diegosouzapw/OmniRoute",
+    description: "fix(kiro): merge adjacent user history turns after role normalization",
+    status: "merged",
+    date: "2026-05-10",
+    url: "https://github.com/diegosouzapw/OmniRoute/pull/2105",
+  },
+  {
+    repo: "decolua/9router",
+    description: "fix(claude): stop leaking think tags in OpenAI streams",
+    status: "open",
+    date: "2026-05-09",
+    url: "https://github.com/decolua/9router/pull/980",
+  },
+  {
+    repo: "decolua/9router",
+    description: "fix(codex): preserve reasoning summary deltas",
+    status: "open",
+    date: "2026-05-09",
+    url: "https://github.com/decolua/9router/pull/976",
+  },
+  {
+    repo: "stablyai/orca",
+    description: "fix(mobile): recover relay during pending direct dial",
+    status: "open",
+    date: "2026-07-27",
+    url: "https://github.com/stablyai/orca/pull/10852",
+  },
+  {
+    repo: "FyyWannaFly/FyyUI",
+    description: "fix(ui): stabilize scaled window layout v0.13.1",
+    status: "open",
+    date: "2026-07-23",
+    url: "https://github.com/FyyWannaFly/FyyUI/pull/3",
+  },
+  {
+    repo: "FyyWannaFly/FyyUI",
+    description: "fix(ui): repair built-in theme switching",
+    status: "merged",
+    date: "2026-07-23",
+    url: "https://github.com/FyyWannaFly/FyyUI/pull/2",
+  },
+  {
+    repo: "FyyWannaFly/FyyUI",
+    description: "feat: harden FyyUI through v0.13.0",
+    status: "merged",
+    date: "2026-07-23",
+    url: "https://github.com/FyyWannaFly/FyyUI/pull/1",
+  },
+  {
+    repo: "diegosouzapw/OmniRoute",
+    description: "[BUG] Build fails on release/v3.8.0 — missing src/domain/modelAvailability",
+    status: "closed",
+    kind: "issue",
+    date: "2026-05-11",
+    url: "https://github.com/diegosouzapw/OmniRoute/issues/2160",
+  },
+];
 
 // =============================================================================
 // COMPUTED VALUES
@@ -455,6 +623,7 @@ export const sectionIds = [
   "about",
   "skills",
   "projects",
+  "open-source",
   "certificates",
   "security",
   "resume",
@@ -470,6 +639,7 @@ export const navItems: { id: SectionId; label: string }[] = [
   { id: "about", label: "About Me" },
   { id: "skills", label: "Skills" },
   { id: "projects", label: "Works & Projects" },
+  { id: "open-source", label: "Open Source" },
   { id: "certificates", label: "Certificates" },
   { id: "security", label: "Bug Hunting" },
   { id: "resume", label: "Resume" },

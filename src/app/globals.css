@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Zodiak:ital,wght@0,300..700;1,300..700&display=swap");
 @import "tailwindcss";
 
 /* ==========================================================================
@@ -9,30 +10,32 @@
 :root {
   /* ---------- Color Tokens ---------- */
   /* Background layers */
-  --color-bg: 0 0% 4%;
-  --color-bg-elevated: 0 0% 7%;
-  --color-bg-overlay: 0 0% 10%;
+  --color-bg: 20 6% 10%;
+  --color-bg-elevated: 25 5% 13%;
+  --color-bg-overlay: 25 5% 15%;
   
   /* Surface colors */
-  --color-surface: 0 0% 9%;
-  --color-surface-hover: 0 0% 12%;
-  --color-surface-active: 0 0% 14%;
+  --color-surface: 30 4% 13%;
+  --color-surface-hover: 30 7% 17%;
+  --color-surface-active: 30 8% 20%;
   
   /* Text colors */
-  --color-text: 0 0% 95%;
-  --color-text-secondary: 0 0% 65%;
-  --color-text-muted: 0 0% 60%;
+  --color-text: 35 20% 95%;
+  --color-text-secondary: 30 8% 68%;
+  --color-text-muted: 30 6% 55%;
   
   /* Border colors */
-  --color-border: 0 0% 15%;
-  --color-border-subtle: 0 0% 12%;
-  --color-border-strong: 0 0% 25%;
+  --color-border: 30 7% 17%;
+  --color-border-subtle: 30 6% 14%;
+  --color-border-strong: 30 8% 26%;
   
   /* Accent - Single accent color (cyan/teal) */
-  --color-accent: 186 100% 50%;
-  --color-accent-foreground: 0 0% 0%;
-  --color-accent-muted: 186 60% 35%;
-  --color-accent-subtle: 186 40% 20%;
+  --color-accent: 186 77% 55%;
+  --color-accent-foreground: 0 0% 4%;
+  --color-accent-muted: 186 55% 38%;
+  --color-accent-subtle: 186 35% 16%;
+  --color-terracotta: 15 63% 60%;
+  --color-terracotta-hover: 15 70% 52%;
   
   /* Semantic colors */
   --color-success: 142 71% 45%;
@@ -79,6 +82,9 @@
   --leading-snug: 1.25;
   --leading-normal: 1.5;
   --leading-relaxed: 1.625;
+
+  /* Display font (Zodiak, loaded via Google Fonts @import) */
+  --font-zodiak: "Zodiak", ui-serif, Georgia, serif;
   
   --tracking-tight: -0.025em;
   --tracking-normal: 0;
@@ -135,26 +141,20 @@
 
 /* Light theme */
 .light {
-  --color-bg: 0 0% 98%;
-  --color-bg-elevated: 0 0% 100%;
-  --color-bg-overlay: 0 0% 96%;
-  
-  --color-surface: 0 0% 100%;
-  --color-surface-hover: 0 0% 96%;
-  --color-surface-active: 0 0% 94%;
-  
-  --color-text: 0 0% 9%;
-  --color-text-secondary: 0 0% 35%;
-  --color-text-muted: 0 0% 32%; /* WCAG AA compliance */
-  
-  --color-border: 0 0% 88%;
-  --color-border-subtle: 0 0% 92%;
-  --color-border-strong: 0 0% 78%;
-  
-  --color-accent: 186 100% 19%;
+  --color-bg: 40 25% 97%;
+  --color-bg-elevated: 40 30% 100%;
+  --color-surface: 40 30% 100%;
+  --color-surface-hover: 40 20% 95%;
+  --color-surface-active: 40 18% 92%;
+  --color-text: 30 20% 12%;
+  --color-text-secondary: 30 10% 38%;
+  --color-text-muted: 30 10% 38%;
+  --color-border: 35 15% 88%;
+  --color-accent: 186 70% 30%;
   --color-accent-foreground: 0 0% 100%;
-  --color-accent-muted: 186 60% 45%;
-  --color-accent-subtle: 186 40% 90%;
+  --color-accent-subtle: 186 50% 92%;
+  --color-terracotta: 15 60% 45%;
+  --color-terracotta-hover: 15 65% 38%;
 }
 
 /* ==========================================================================
@@ -182,6 +182,10 @@
   --color-accent-foreground: hsl(var(--color-accent-foreground));
   --color-accent-muted: hsl(var(--color-accent-muted));
   --color-accent-subtle: hsl(var(--color-accent-subtle));
+
+  --color-terracotta: hsl(var(--color-terracotta));
+  --color-terracotta-hover: hsl(var(--color-terracotta-hover));
+  --font-display: var(--font-zodiak), ui-serif, Georgia, serif;
   
   --color-success: hsl(var(--color-success));
   --color-warning: hsl(var(--color-warning));
@@ -389,6 +393,13 @@ body {
   a[href]::after {
     content: none !important;
   }
+
+  /* Keep headings with their content across page breaks */
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+  }
 }
 
 /* ==========================================================================
@@ -406,4 +417,133 @@ body {
 
 .animate-shimmer {
   animation: shimmer 2.5s infinite linear;
+}
+
+/* ==========================================================================
+   CLAUDE EDITORIAL ADDITIONS
+   ========================================================================== */
+
+/* Gradient text (cyan for hero/section emphasis) */
+.cyan-text-gradient {
+  background: linear-gradient(180deg, hsl(var(--color-text)) 35%, hsl(var(--color-accent)) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Aurora blade (soft warm/cyan gradient blob) */
+.aurora-blade {
+  position: absolute;
+  width: 36rem;
+  height: 36rem;
+  border-radius: 50%;
+  filter: blur(90px);
+  background: radial-gradient(circle, hsl(var(--color-accent) / 0.16) 0%, transparent 70%);
+  animation: aurora-drift 18s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.aurora-blade-2 {
+  animation-duration: 24s;
+  animation-delay: -6s;
+}
+
+@keyframes aurora-drift {
+  from { transform: translate(0, 0) scale(1); opacity: 0.5; }
+  to   { transform: translate(30px, -24px) scale(1.12); opacity: 0.85; }
+}
+
+/* Marquee (seamless infinite horizontal scroll, pauses on hover) */
+.marquee {
+  overflow: hidden;
+  white-space: nowrap;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marquee-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 2rem;
+  padding-right: 2rem;
+  animation: marquee-scroll var(--marquee-duration, 30s) linear infinite;
+  will-change: transform;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-sep {
+  color: hsl(var(--color-terracotta));
+  margin: 0 1rem;
+}
+
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* Tabular numerals (no layout shift while counting) */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* Floating code snippet */
+.floating-code {
+  animation: code-float 6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.floating-code-delayed {
+  animation-delay: -3s;
+}
+
+@keyframes code-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-14px); }
+}
+
+/* Stat cells (bento) */
+.stat-cell {
+  background: hsl(var(--color-surface) / 0.7);
+  border: 1px solid hsl(var(--color-border));
+  border-radius: 1rem;
+  padding: 1.25rem 1.5rem;
+  transition: border-color 250ms var(--ease-out), transform 250ms var(--ease-out);
+}
+
+.stat-cell:hover {
+  border-color: hsl(var(--color-accent) / 0.4);
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .aurora-blade,
+  .floating-code {
+    animation: none !important;
+  }
+  .marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+/* ==========================================================================
+   MODAL OPEN — performance freeze
+   When a dialog is open, hide the full-screen noise blend (it sits above
+   the modal) and pause decorative animations so the backdrop-filter-free
+   panel doesn't re-composite every frame.
+   ========================================================================== */
+
+body[data-modal-open] .noise-overlay {
+  display: none;
+}
+
+body[data-modal-open] .aurora-blade,
+body[data-modal-open] .marquee-track,
+body[data-modal-open] .floating-code {
+  animation-play-state: paused;
 }

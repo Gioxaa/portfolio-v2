@@ -5,11 +5,11 @@ import { NoiseOverlay } from "@/components/ui/noise-overlay";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Muhammad Reyhan | Self-taught Developer & Security Enthusiast",
+  title: "Muhammad Reyhan | Developer & Security Researcher",
   description:
-    "Self-taught developer passionate about programming, cybersecurity, and prompt engineering. Building tools and exploring the intersection of AI and security.",
+    "Developer passionate about programming, cybersecurity, and prompt engineering. Building tools and exploring the intersection of AI and security.",
   keywords: [
-    "self-taught developer",
+    "developer",
     "security enthusiast",
     "prompt engineering",
     "cybersecurity",
@@ -20,16 +20,16 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "id_ID",
-    title: "Muhammad Reyhan | Self-taught Developer & Security Enthusiast",
+    title: "Muhammad Reyhan | Developer & Security Researcher",
     description:
-      "Self-taught developer passionate about programming, cybersecurity, and prompt engineering.",
+      "Developer passionate about programming, cybersecurity, and prompt engineering.",
     siteName: "Muhammad Reyhan Portfolio",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Muhammad Reyhan | Self-taught Developer & Security Enthusiast",
+    title: "Muhammad Reyhan | Developer & Security Researcher",
     description:
-      "Self-taught developer passionate about programming, cybersecurity, and prompt engineering.",
+      "Developer passionate about programming, cybersecurity, and prompt engineering.",
   },
   robots: {
     index: true,

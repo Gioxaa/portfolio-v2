@@ -10,7 +10,7 @@ export function NoiseOverlay({ className, opacity = 0.05 }: NoiseOverlayProps) {
     <svg
       aria-hidden="true"
       className={cn(
-        "pointer-events-none fixed inset-0 z-[9999] h-full w-full select-none mix-blend-overlay",
+        "noise-overlay pointer-events-none fixed inset-0 z-[9999] h-full w-full select-none mix-blend-overlay print:hidden",
         className
       )}
       style={{ opacity }}

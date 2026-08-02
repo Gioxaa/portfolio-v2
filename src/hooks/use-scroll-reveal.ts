@@ -100,6 +100,16 @@ export function useScrollReveal<T extends HTMLElement = HTMLElement>({
       state.current.opacity = damp(state.current.opacity, target.current.opacity, speed, delta);
       state.current.y = damp(state.current.y, target.current.y, speed, delta);
 
+      // Unsubscribe once settled to stop the per-frame cost
+      if (
+        isVisible &&
+        Math.abs(state.current.opacity - target.current.opacity) < 0.001 &&
+        Math.abs(state.current.y - target.current.y) < 0.01
+      ) {
+        cleanupTicker();
+        return;
+      }
+
       // Apply styles
       if (ref.current) {
         // Rounding opacity to 3 decimals and translation to 2 decimals for cleaner DOM

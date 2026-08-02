@@ -58,7 +58,7 @@ export function CertificatesSection() {
                       <div className="w-10 h-10 rounded-[--radius-lg] bg-[hsl(var(--color-accent-subtle))] flex items-center justify-center mb-3">
                         <IconAward className="text-[hsl(var(--color-accent))]" size={20} />
                       </div>
-                      <h4 className="font-medium text-sm leading-tight mb-2 line-clamp-2">
+                      <h4 className="font-display font-medium text-sm leading-tight mb-2 line-clamp-2">
                         {cert.title}
                       </h4>
                       <p className="text-xs text-[hsl(var(--color-text-secondary))]">
@@ -123,7 +123,7 @@ export function CertificatesSection() {
                         </Dialog.Close>
                       </div>
 
-                      <Dialog.Title className="text-xl font-semibold mb-2">
+                      <Dialog.Title className="font-display text-xl font-semibold mb-2">
                         {selectedCert.title}
                       </Dialog.Title>
 
