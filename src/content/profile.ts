@@ -110,6 +110,7 @@ export interface OpenSourceContribution {
   description: string;
   status: "merged" | "open" | "closed";
   url: string;
+  date: string;
   kind?: "pr" | "issue";
 }
 
@@ -472,78 +473,91 @@ export const openSourceContributions: OpenSourceContribution[] = [
     repo: "diegosouzapw/OmniRoute",
     description: "fix(translator): translate Codex agent messages for Chat",
     status: "open",
+    date: "2026-08-01",
     url: "https://github.com/diegosouzapw/OmniRoute/pull/9171",
   },
   {
     repo: "diegosouzapw/OmniRoute",
     description: "fix(mcp): prevent Node 24 MCP startup crash from auth cycle",
     status: "open",
+    date: "2026-08-01",
     url: "https://github.com/diegosouzapw/OmniRoute/pull/9162",
   },
   {
     repo: "diegosouzapw/OmniRoute",
     description: "fix(openai-responses): emit reasoning summary as delta.reasoning",
     status: "merged",
+    date: "2026-05-11",
     url: "https://github.com/diegosouzapw/OmniRoute/pull/2159",
   },
   {
     repo: "diegosouzapw/OmniRoute",
     description: "fix(openai-responses): propagate include so chat clients stream",
     status: "merged",
+    date: "2026-05-11",
     url: "https://github.com/diegosouzapw/OmniRoute/pull/2154",
   },
   {
     repo: "diegosouzapw/OmniRoute",
     description: "fix(kiro): avoid treating high-traffic 429s as quota exhaustion",
     status: "merged",
+    date: "2026-05-11",
     url: "https://github.com/diegosouzapw/OmniRoute/pull/2153",
   },
   {
     repo: "diegosouzapw/OmniRoute",
     description: "fix(kiro): synthesize tools schema when history references them",
     status: "merged",
+    date: "2026-05-11",
     url: "https://github.com/diegosouzapw/OmniRoute/pull/2149",
   },
   {
     repo: "diegosouzapw/OmniRoute",
     description: "fix(kiro): merge adjacent user history turns after role normalization",
     status: "merged",
+    date: "2026-05-10",
     url: "https://github.com/diegosouzapw/OmniRoute/pull/2105",
   },
   {
     repo: "decolua/9router",
     description: "fix(claude): stop leaking think tags in OpenAI streams",
     status: "open",
+    date: "2026-05-09",
     url: "https://github.com/decolua/9router/pull/980",
   },
   {
     repo: "decolua/9router",
     description: "fix(codex): preserve reasoning summary deltas",
     status: "open",
+    date: "2026-05-09",
     url: "https://github.com/decolua/9router/pull/976",
   },
   {
     repo: "stablyai/orca",
     description: "fix(mobile): recover relay during pending direct dial",
     status: "open",
+    date: "2026-07-27",
     url: "https://github.com/stablyai/orca/pull/10852",
   },
   {
     repo: "FyyWannaFly/FyyUI",
     description: "fix(ui): stabilize scaled window layout v0.13.1",
     status: "open",
+    date: "2026-07-23",
     url: "https://github.com/FyyWannaFly/FyyUI/pull/3",
   },
   {
     repo: "FyyWannaFly/FyyUI",
     description: "fix(ui): repair built-in theme switching",
     status: "merged",
+    date: "2026-07-23",
     url: "https://github.com/FyyWannaFly/FyyUI/pull/2",
   },
   {
     repo: "FyyWannaFly/FyyUI",
     description: "feat: harden FyyUI through v0.13.0",
     status: "merged",
+    date: "2026-07-23",
     url: "https://github.com/FyyWannaFly/FyyUI/pull/1",
   },
   {
@@ -551,6 +565,7 @@ export const openSourceContributions: OpenSourceContribution[] = [
     description: "[BUG] Build fails on release/v3.8.0 — missing src/domain/modelAvailability",
     status: "closed",
     kind: "issue",
+    date: "2026-05-11",
     url: "https://github.com/diegosouzapw/OmniRoute/issues/2160",
   },
 ];

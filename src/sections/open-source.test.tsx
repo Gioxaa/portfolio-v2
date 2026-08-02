@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { openSourceContributions } from "@/content/profile";
 import { OpenSourceSection } from "./open-source";
@@ -28,5 +28,23 @@ describe("OpenSourceSection", () => {
       screen.getByText(/\[BUG\] Build fails on release\/v3\.8\.0/)
     ).toBeInTheDocument();
     expect(screen.getByText("CLOSED")).toBeInTheDocument();
+  });
+
+  it("sorts newest-first by default", () => {
+    render(<OpenSourceSection />);
+    const rows = screen.getAllByTestId("contribution-row");
+    expect(rows[0].textContent).toContain("9171");
+    expect(rows[rows.length - 1].textContent).toMatch(/(976|980)/);
+  });
+
+  it("groups by repo when the repo sort is selected", () => {
+    render(<OpenSourceSection />);
+    const repoSort = screen.getByRole("button", { name: /By repo/i });
+    fireEvent.click(repoSort);
+    const rows = screen.getAllByTestId("contribution-row");
+    const firstRepo = rows[0].textContent ?? "";
+    expect(firstRepo).toContain("decolua/9router");
+    const reps = rows.map((r) => r.textContent ?? "");
+    expect(reps.filter((t) => t.includes("decolua/9router")).length).toBe(2);
   });
 });
