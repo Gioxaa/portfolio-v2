@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Section } from "@/components/ui/section";
 import { TerminalCard } from "@/components/ui/terminal-card";
 import { ExternalLink } from "@/components/ui/external-link";
+import { githubContributions } from "@/content/github-contributions.generated";
 import { openSourceContributions } from "@/content/profile";
 import { cn } from "@/lib/utils";
 
@@ -11,9 +12,11 @@ type SortMode = "date" | "repo";
 
 export function OpenSourceSection() {
   const [sortMode, setSortMode] = useState<SortMode>("date");
-  const mergedCount = openSourceContributions.filter((c) => c.status === "merged").length;
+  const contributions =
+    githubContributions.length > 0 ? githubContributions : openSourceContributions;
+  const mergedCount = contributions.filter((c) => c.status === "merged").length;
 
-  const sorted = [...openSourceContributions].sort((a, b) => {
+  const sorted = [...contributions].sort((a, b) => {
     if (sortMode === "repo") {
       const byRepo = a.repo.localeCompare(b.repo);
       if (byRepo !== 0) return byRepo;
@@ -72,8 +75,14 @@ export function OpenSourceSection() {
                 data-testid="contribution-row"
                 className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm"
               >
-                <span className={cn("font-mono", tone)}>{glyph}</span>
-                <span className="font-mono text-[hsl(var(--color-text-secondary))]">{c.repo}</span>
+                <span className={cn("font-mono", tone)}>
+                  {glyph}
+                  {" "}
+                </span>
+                <span className="font-mono text-[hsl(var(--color-text-secondary))]">
+                  {c.repo}
+                  {" "}
+                </span>
                 <span className="text-[hsl(var(--color-text-muted))]">{c.description}</span>
                 <span className={cn("ml-auto shrink-0 text-xs font-medium", tone)}>
                   {c.status.toUpperCase()}

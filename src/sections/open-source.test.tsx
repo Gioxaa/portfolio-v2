@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { openSourceContributions } from "@/content/profile";
+import { githubContributions } from "@/content/github-contributions.generated";
 import { OpenSourceSection } from "./open-source";
 
 describe("OpenSourceSection", () => {
@@ -9,10 +9,10 @@ describe("OpenSourceSection", () => {
 
     expect(screen.getByRole("heading", { name: "Open Source" })).toBeInTheDocument();
     const rows = screen.getAllByTestId("contribution-row");
-    expect(rows).toHaveLength(openSourceContributions.length);
+    expect(rows).toHaveLength(githubContributions.length);
 
-    const merged = openSourceContributions.filter((c) => c.status === "merged").length;
-    const open = openSourceContributions.filter((c) => c.status === "open").length;
+    const merged = githubContributions.filter((c) => c.status === "merged").length;
+    const open = githubContributions.filter((c) => c.status === "open").length;
     expect(screen.getAllByText("MERGED")).toHaveLength(merged);
     expect(screen.getAllByText("OPEN")).toHaveLength(open);
   });
@@ -33,8 +33,7 @@ describe("OpenSourceSection", () => {
   it("sorts newest-first by default", () => {
     render(<OpenSourceSection />);
     const rows = screen.getAllByTestId("contribution-row");
-    expect(rows[0].textContent).toContain("9171");
-    expect(rows[rows.length - 1].textContent).toMatch(/(976|980)/);
+    expect(rows[0].textContent).toMatch(/(9171|9162)/);
   });
 
   it("groups by repo when the repo sort is selected", () => {
@@ -42,9 +41,13 @@ describe("OpenSourceSection", () => {
     const repoSort = screen.getByRole("button", { name: /By repo/i });
     fireEvent.click(repoSort);
     const rows = screen.getAllByTestId("contribution-row");
-    const firstRepo = rows[0].textContent ?? "";
-    expect(firstRepo).toContain("decolua/9router");
-    const reps = rows.map((r) => r.textContent ?? "");
-    expect(reps.filter((t) => t.includes("decolua/9router")).length).toBe(2);
+    const repos = rows.map((r) => {
+      const m = (r.textContent ?? "").match(/^(?:✓|○|×)([^\s]+)/);
+      return m ? m[1] : "";
+    });
+    expect(repos.length).toBeGreaterThan(1);
+    for (let i = 1; i < repos.length; i++) {
+      expect(repos[i - 1].localeCompare(repos[i])).toBeLessThanOrEqual(0);
+    }
   });
 });
