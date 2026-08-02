@@ -523,3 +523,20 @@ body {
     mask-image: none;
   }
 }
+
+/* ==========================================================================
+   MODAL OPEN — performance freeze
+   When a dialog is open, hide the full-screen noise blend (it sits above
+   the modal) and pause decorative animations so the backdrop-filter-free
+   panel doesn't re-composite every frame.
+   ========================================================================== */
+
+body[data-modal-open] .noise-overlay {
+  display: none;
+}
+
+body[data-modal-open] .aurora-blade,
+body[data-modal-open] .marquee-track,
+body[data-modal-open] .floating-code {
+  animation-play-state: paused;
+}

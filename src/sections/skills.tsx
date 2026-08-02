@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { motion, AnimatePresence } from "framer-motion";
 import { Section } from "@/components/ui/section";
@@ -27,6 +27,13 @@ const LEVELS: SkillLevel[] = ["Expert", "Proficient", "Familiar"];
 export function SkillsSection() {
   const [selected, setSelected] = useState<SkillCategory | null>(null);
   const open = selected !== null;
+
+  useEffect(() => {
+    document.body.dataset.modalOpen = open ? "true" : "";
+    return () => {
+      delete document.body.dataset.modalOpen;
+    };
+  }, [open]);
 
   const countLevel = (category: SkillCategory, level: SkillLevel): number =>
     category.skills.filter((s) => s.level === level).length;
@@ -134,7 +141,7 @@ export function SkillsSection() {
                       aria-hidden="true"
                       className="absolute inset-0 rounded-[20px] pointer-events-none p-[1px] bg-gradient-to-b from-white/25 via-white/5 to-white/0"
                     />
-                    <div className="relative rounded-[19px] bg-[hsl(var(--color-bg-elevated)/0.92)] backdrop-blur-xl shadow-[0_24px_60px_-24px_rgba(0,0,0,0.7)] flex flex-col max-h-[85vh]">
+                    <div className="relative rounded-[19px] bg-[hsl(var(--color-bg-elevated))] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.7)] flex flex-col max-h-[85vh]">
                       <div className="flex items-start justify-between gap-4 p-6 border-b border-[hsl(var(--color-border))]">
                         <div className="min-w-0">
                           <Dialog.Title className="font-display text-2xl md:text-3xl font-medium text-[hsl(var(--color-text))]">
