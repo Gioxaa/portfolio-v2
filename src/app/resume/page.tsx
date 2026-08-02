@@ -22,17 +22,13 @@ export default function ResumePage() {
           <p className="text-lg text-gray-600 mt-1 print:text-gray-700">
             {profile.personal.title}
           </p>
-          <div className="flex flex-wrap gap-4 mt-3 text-sm text-gray-600 print:text-gray-700">
+          <div className="flex flex-wrap gap-x-1.5 gap-y-1 mt-3 text-sm text-gray-600 print:text-gray-700">
             <span>{profile.personal.location}</span>
             {profile.personal.socialLinks.map((link) => (
-              <a
-                key={link.platform}
-                href={link.platform === "email" ? `mailto:${link.url}` : link.url}
-                className="text-blue-600 hover:underline print:text-gray-700 print:no-underline"
-                rel="noopener noreferrer"
-              >
-                {link.label}
-              </a>
+              <span key={link.platform} className="flex items-center">
+                <span aria-hidden="true" className="mr-1.5 text-gray-400">·</span>
+                {link.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/+$/, "")}
+              </span>
             ))}
           </div>
         </header>
@@ -46,7 +42,7 @@ export default function ResumePage() {
             {profile.personal.bio}
           </p>
           <p className="text-sm text-gray-600 mt-2 print:text-gray-700">
-            {yearsExperience}+ years of self-taught journey in technology
+            {yearsExperience}+ years of hands-on development
           </p>
         </section>
 
