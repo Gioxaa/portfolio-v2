@@ -80,7 +80,7 @@ describe("mapContributions", () => {
 });
 
 describe("fetchContributions", () => {
-  it("paginates with per_page=15 and stops when a page returns fewer than 15", async () => {
+  it("paginates with per_page=15 and stops when total_count is reached", async () => {
     const page1 = Array.from({ length: 15 }, (_, i) => ({
       number: 9000 + i,
       title: `pr ${i}`,
@@ -102,8 +102,8 @@ describe("fetchContributions", () => {
 
     const fetchMock = vi
       .fn()
-      .mockResolvedValueOnce({ ok: true, json: async () => ({ items: page1 }) })
-      .mockResolvedValueOnce({ ok: true, json: async () => ({ items: page2 }) });
+      .mockResolvedValueOnce({ ok: true, json: async () => ({ items: page1, total_count: 20 }) })
+      .mockResolvedValueOnce({ ok: true, json: async () => ({ items: page2, total_count: 20 }) });
     vi.stubGlobal("fetch", fetchMock);
 
     const result = await fetchContributions("Gioxaa");
@@ -119,9 +119,92 @@ describe("fetchContributions", () => {
   it("throws when the API responds with an error", async () => {
     vi.stubGlobal(
       "fetch",
-      vi.fn().mockResolvedValueOnce({ ok: false, status: 403 })
+      vi.fn().mockResolvedValue({ ok: false, status: 403, headers: { get: () => "0" } })
     );
     await expect(fetchContributions("Gioxaa")).rejects.toThrow("GitHub API");
+    vi.unstubAllGlobals();
+  });
+
+  it("keeps paginating past a short page when total_count says more remain", async () => {
+    const page1 = Array.from({ length: 15 }, (_, i) => ({
+      number: 9000 + i,
+      title: `pr ${i}`,
+      state: "open" as const,
+      created_at: "2026-08-01T00:00:00Z",
+      html_url: `https://github.com/x/y/pull/${9000 + i}`,
+      repository_url: "https://api.github.com/repos/x/y",
+      pull_request: { merged_at: null },
+    }));
+    const page2 = Array.from({ length: 10 }, (_, i) => ({
+      number: 8000 + i,
+      title: `pr ${i}`,
+      state: "open" as const,
+      created_at: "2026-06-01T00:00:00Z",
+      html_url: `https://github.com/x/y/pull/${8000 + i}`,
+      repository_url: "https://api.github.com/repos/x/y",
+      pull_request: { merged_at: null },
+    }));
+    const page3 = Array.from({ length: 15 }, (_, i) => ({
+      number: 7000 + i,
+      title: `pr ${i}`,
+      state: "open" as const,
+      created_at: "2026-05-01T00:00:00Z",
+      html_url: `https://github.com/x/y/pull/${7000 + i}`,
+      repository_url: "https://api.github.com/repos/x/y",
+      pull_request: { merged_at: null },
+    }));
+
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({ items: page1, total_count: 40 }),
+      })
+      .mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({ items: page2, total_count: 40 }),
+      })
+      .mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({ items: page3, total_count: 40 }),
+      });
+    vi.stubGlobal("fetch", fetchMock);
+
+    const result = await fetchContributions("Gioxaa");
+
+    expect(result).toHaveLength(40);
+    expect(fetchMock).toHaveBeenCalledTimes(3);
+    vi.unstubAllGlobals();
+  });
+
+  it("retries once when rate-limited (403) then succeeds", async () => {
+    const okPage = Array.from({ length: 3 }, (_, i) => ({
+      number: 5000 + i,
+      title: `pr ${i}`,
+      state: "open" as const,
+      created_at: "2026-04-01T00:00:00Z",
+      html_url: `https://github.com/x/y/pull/${5000 + i}`,
+      repository_url: "https://api.github.com/repos/x/y",
+      pull_request: { merged_at: null },
+    }));
+
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce({
+        ok: false,
+        status: 403,
+        headers: { get: () => "0" },
+      })
+      .mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({ items: okPage, total_count: 3 }),
+      });
+    vi.stubGlobal("fetch", fetchMock);
+
+    const result = await fetchContributions("Gioxaa");
+
+    expect(result).toHaveLength(3);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
     vi.unstubAllGlobals();
   });
 });

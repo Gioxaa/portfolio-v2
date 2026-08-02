@@ -10,9 +10,18 @@ export interface GitHubSearchItem {
   pull_request?: { merged_at: string | null };
 }
 
+interface GitHubSearchResponse {
+  items: GitHubSearchItem[];
+  total_count: number;
+}
+
 const SEARCH_URL = "https://api.github.com/search/issues";
 const PER_PAGE = 15;
-const MAX_PAGES = 10;
+const MAX_PAGES = 67;
+const MAX_RETRIES = 3;
+const PAGE_DELAY_MS = 700;
+
+const sleep = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms));
 
 export function mapContributions(items: GitHubSearchItem[]): OpenSourceContribution[] {
   return items.map((item) => {
@@ -46,17 +55,46 @@ export async function fetchContributions(
   }
 
   const all: GitHubSearchItem[] = [];
+  let totalCount = Number.POSITIVE_INFINITY;
+
   for (let page = 1; page <= MAX_PAGES; page++) {
     const url = `${SEARCH_URL}?q=author:${encodeURIComponent(
       username
     )}&sort=created&order=desc&per_page=${PER_PAGE}&page=${page}`;
-    const res = await fetch(url, { headers });
-    if (!res.ok) {
-      throw new Error(`GitHub API error: ${res.status}`);
+
+    let data: GitHubSearchResponse | null = null;
+    for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
+      const res = await fetch(url, { headers });
+
+      if (res.status === 403 || res.status === 429) {
+        const retryAfter = Number(res.headers.get("Retry-After") ?? 10);
+        await sleep(retryAfter * 1000);
+        continue;
+      }
+
+      if (!res.ok) {
+        throw new Error(`GitHub API error: ${res.status}`);
+      }
+
+      data = (await res.json()) as GitHubSearchResponse;
+      break;
     }
-    const data = (await res.json()) as { items: GitHubSearchItem[] };
+
+    if (!data) {
+      throw new Error("GitHub API error: rate limit exceeded after retries");
+    }
+
+    if (page === 1) {
+      totalCount = data.total_count;
+    }
+
     all.push(...data.items);
-    if (data.items.length < PER_PAGE) break;
+
+    if (all.length >= totalCount || data.items.length === 0) {
+      break;
+    }
+
+    await sleep(PAGE_DELAY_MS);
   }
 
   return mapContributions(all);
