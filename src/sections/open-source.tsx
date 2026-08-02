@@ -47,7 +47,7 @@ export function OpenSourceSection() {
                 className={cn(
                   "rounded-full border px-3 py-1 transition-colors",
                   sortMode === mode
-                    ? "border-[hsl(var(--color-accent)/0.5)] bg-[hsl(var(--color-accent)/0.1)] text-[hsl(var(--color-accent))]"
+                    ? "bg-[hsl(var(--color-accent))] text-[hsl(var(--color-accent-foreground))]"
                     : "border-[hsl(var(--color-border))] text-[hsl(var(--color-text-muted))] hover:text-[hsl(var(--color-text))]"
                 )}
               >
